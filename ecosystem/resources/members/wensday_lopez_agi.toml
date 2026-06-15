@@ -1,0 +1,9 @@
+name = "wensday_lopez_agi"
+url = "https://github.com/blopen/wensday_lopez_agi"
+description = "WensdayOS core — browser-served OS with AI 'shadows', winframe remote-play for native apps/games, and a screen-vision (VLM) service."
+licence = "Proprietary (lopez.codes)"
+contact_info = "dev.n.lopez@gmail.com"
+labels = [ "Software development kit", "Machine learning",]
+ibm_maintained = false
+group = "applications"
+uuid = "f2b6da58-e4d0-47ad-923c-0688332ffc2d"

@@ -1,0 +1,9 @@
+name = "wensdayOS"
+url = "https://github.com/blopen/wensdayOS"
+description = "Consolidated WensdayOS 'shadow copy' — source, shadow personas and configuration of the lopez.codes desktop ecosystem (no games/binaries)."
+licence = "Proprietary (lopez.codes)"
+contact_info = "dev.n.lopez@gmail.com"
+labels = [ "Software development kit",]
+ibm_maintained = false
+group = "other"
+uuid = "912704a2-3f6a-4fe7-b05b-9ef41a221cbf"

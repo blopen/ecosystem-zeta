@@ -1,0 +1,9 @@
+name = "wensday"
+url = "https://github.com/blopen/wensday"
+description = "Genesis/archive of the Wensday project (2023): the original Kore-Technologie / IOTHUB-WENSDAY concept and an Unreal Engine LLM plugin integration."
+licence = "Custom (lopez.codes / Kore-Technologie)"
+contact_info = "dev.n.lopez@gmail.com"
+labels = [ "Software development kit",]
+ibm_maintained = false
+group = "other"
+uuid = "b41e765c-0c7e-4a3f-a02d-c0c25422a2e2"
