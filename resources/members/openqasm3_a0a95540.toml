@@ -1,0 +1,111 @@
+name = "OpenQASM 3 Parser"
+url = "https://github.com/Qiskit/openqasm3_parser"
+submission_number = 1172
+labels = ["openqasm"]
+interfaces = ["Python", "Rust"]
+ibm_maintained = true
+category = "Converter"
+packages = [
+  "https://crates.io/crates/oq3_parser",
+  "https://crates.io/crates/oq3_lexer",
+  "https://crates.io/crates/oq3_semantics",
+  "https://crates.io/crates/oq3_source_file",
+  "https://crates.io/crates/oq3_syntax",
+]
+uuid = "a0a95540-84dd-43c8-b28b-9133028f2924"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/openqasm3_parser"
+owner = "Qiskit"
+repo = "openqasm3_parser"
+stars = 29
+license = "Apache-2.0"
+description = "Parser and semantic analyzer for the OpenQASM3 language "
+total_dependent_repositories = 295
+total_dependent_packages = 14
+created_at = 2024-01-05
+last_commit = 2026-09-24
+last_activity = 2026-12-05
+
+[badge]
+url = "https://qisk.it/e-a0a95540"
+style = "flat"
+
+[[crates]]
+package_name = "oq3_lexer"
+version = "0.7.0"
+last_release_date = 2024-10-30
+license = "Apache-2.0"
+description = "Lexer for OpenQASM 3 parser/analyzer"
+url = "https://crates.io/crates/oq3_lexer"
+maintainers = [
+  "https://github.com/jlapeyre",
+  "https://github.com/1ucian0",
+  "https://github.com/qiskit",
+]
+rust_version = "1.70"
+edition = "2021"
+total_downloads = 1048909
+last_90_days_downloads = 125361
+
+[[crates]]
+package_name = "oq3_parser"
+version = "0.7.0"
+last_release_date = 2024-10-30
+license = "Apache-2.0"
+description = "Parser for OpenQASM 3 parser/analyzer"
+url = "https://crates.io/crates/oq3_parser"
+maintainers = [
+  "https://github.com/jlapeyre",
+  "https://github.com/1ucian0",
+  "https://github.com/qiskit",
+]
+rust_version = "1.70"
+edition = "2021"
+total_downloads = 1048469
+last_90_days_downloads = 125324
+
+[[crates]]
+package_name = "oq3_semantics"
+version = "0.7.0"
+last_release_date = 2024-10-30
+license = "Apache-2.0"
+description = "AST with semantic information for OpenQASM 3 parser/analyzer"
+url = "https://crates.io/crates/oq3_semantics"
+maintainers = ["https://github.com/jlapeyre", "https://github.com/qiskit"]
+rust_version = "1.70"
+edition = "2021"
+total_downloads = 1039856
+last_90_days_downloads = 121120
+
+[[crates]]
+package_name = "oq3_source_file"
+version = "0.7.0"
+last_release_date = 2024-10-30
+license = "Apache-2.0"
+description = "Manage parsing source files, included files, and reporting diagnotics OpenQASM 3 parser/analyzer"
+url = "https://crates.io/crates/oq3_source_file"
+maintainers = ["https://github.com/jlapeyre", "https://github.com/qiskit"]
+rust_version = "1.70"
+edition = "2021"
+total_downloads = 1043185
+last_90_days_downloads = 121216
+
+[[crates]]
+package_name = "oq3_syntax"
+version = "0.7.0"
+last_release_date = 2024-10-30
+license = "Apache-2.0"
+description = "Comment and whitespace preserving parser for the OpenQASM 3 parser/analyzer"
+url = "https://crates.io/crates/oq3_syntax"
+maintainers = [
+  "https://github.com/jlapeyre",
+  "https://github.com/1ucian0",
+  "https://github.com/qiskit",
+]
+rust_version = "1.70"
+edition = "2021"
+total_downloads = 1044185
+last_90_days_downloads = 121737

@@ -1,0 +1,138 @@
+name = "Qiskit MCP Servers"
+url = "https://github.com/Qiskit/mcp-servers"
+submission_number = 1172
+description = "A collection of MCP servers to allow LLMs to use the many Qiskit Project libraries"
+labels = ["AI/LLM"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Tooling"
+packages = [
+  "https://pypi.org/project/qiskit-mcp-servers/",
+  "https://pypi.org/project/qiskit-mcp-server/",
+  "https://pypi.org/project/qiskit-docs-mcp-server/",
+  "https://pypi.org/project/qiskit-gym-mcp-server/",
+  "https://pypi.org/project/qiskit-ibm-runtime-mcp-server/",
+  "https://pypi.org/project/qiskit-ibm-transpiler-mcp-server/",
+]
+uuid = "4174663a-32e4-4668-85dd-b409e8313e4e"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/mcp-servers"
+owner = "Qiskit"
+repo = "mcp-servers"
+stars = 50
+license = "Apache-2.0"
+description = "A collection of MCP servers to allow LLMs to use the qiskit,qiskit-ibm-runtime library,  qiskit-ibm-transpiler, qiskit-code-assista..."
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-09-05
+last_commit = 2026-10-08
+last_activity = 2026-12-13
+
+[badge]
+url = "https://qisk.it/e-4174663a"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-docs-mcp-server"
+version = "0.3.0"
+last_release_date = 2026-07-13
+license = "Apache-2.0"
+description = "MCP server for Qiskit documentation retrieval and search"
+url = "https://pypi.org/project/qiskit-docs-mcp-server/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/AIforQuantum/",
+]
+last_month_downloads = 571
+last_180_days_downloads = 6433
+
+[[pypi]]
+package_name = "qiskit-gym-mcp-server"
+version = "0.4.2"
+last_release_date = 2026-10-08
+license = "Apache-2.0"
+description = "MCP server for qiskit-gym reinforcement learning quantum circuit synthesis"
+url = "https://pypi.org/project/qiskit-gym-mcp-server/"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/AIforQuantum/",
+]
+requires_qiskit = "<3,>=1.3.0"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 576
+last_180_days_downloads = 7327
+
+[[pypi]]
+package_name = "qiskit-ibm-runtime-mcp-server"
+version = "0.6.2"
+last_release_date = 2026-10-08
+license = "Apache-2.0"
+description = "MCP server for IBM Quantum computing services through Qiskit IBM Runtime"
+url = "https://pypi.org/project/qiskit-ibm-runtime-mcp-server/"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/AIforQuantum/",
+]
+last_month_downloads = 427
+last_180_days_downloads = 8666
+
+[[pypi]]
+package_name = "qiskit-ibm-transpiler-mcp-server"
+version = "0.4.1"
+last_release_date = 2026-07-13
+license = "Apache-2.0"
+description = "MCP server for AI Transpiler IBM Quantum services through local and Qiskit IBM Runtime executions"
+url = "https://pypi.org/project/qiskit-ibm-transpiler-mcp-server/"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/AIforQuantum/",
+]
+last_month_downloads = 476
+last_180_days_downloads = 6882
+
+[[pypi]]
+package_name = "qiskit-mcp-server"
+version = "0.3.2"
+last_release_date = 2026-10-08
+license = "Apache-2.0"
+description = "MCP server for Qiskit quantum computing capabilities with circuit serialization utilities"
+url = "https://pypi.org/project/qiskit-mcp-server/"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/AIforQuantum/",
+]
+requires_qiskit = "<3,>=1.3.0"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 1254
+last_180_days_downloads = 14743
+
+[[pypi]]
+package_name = "qiskit-mcp-servers"
+version = "0.12.1"
+last_release_date = 2026-10-08
+license = "Apache-2.0"
+description = "Model Context Protocol servers for IBM Quantum services and Qiskit"
+url = "https://pypi.org/project/qiskit-mcp-servers/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/AIforQuantum/",
+]
+last_month_downloads = 283
+last_180_days_downloads = 7490

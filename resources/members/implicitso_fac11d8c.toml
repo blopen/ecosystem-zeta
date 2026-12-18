@@ -1,0 +1,36 @@
+name = "Implicit solvent model template"
+url = "https://github.com/qiskit-community/qiskit-function-templates/tree/main/chemistry/sqd_pcm"
+submission_number = 892
+description = "A Qiskit Function template for the implicit solvent model with SQD Qiskit addon, from IBM Quantum partnership with Cleveland Clinic"
+license = "Apache-2.0"
+affiliations = "Cleveland Clinic"
+labels = ["chemistry", "utility-scale"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Application"
+reference_paper = "https://pubs.acs.org/doi/10.1021/acs.jpcb.5c01030"
+documentation = "https://quantum.cloud.ibm.com/docs/en/guides/qiskit-function-templates"
+packages = [
+  "https://github.com/qiskit-community/qiskit-function-templates/blob/main/chemistry/sqd_pcm/requirements.txt",
+]
+uuid = "fac11d8c-c0f4-426e-8c20-ac009726d417"
+maturity = "production-ready"
+
+[github]
+url = "https://github.com/qiskit-community/qiskit-function-templates"
+owner = "qiskit-community"
+repo = "qiskit-function-templates"
+tree = "main/chemistry/sqd_pcm"
+stars = 32
+license = "Apache-2.0"
+description = "Realistic examples of how to build utility-scale managed workflows with Qiskit and Qiskit addons"
+estimated_contributors = 13
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-04-16
+last_commit = 2026-11-10
+last_activity = 2026-12-10
+
+[badge]
+url = "https://qisk.it/e-fac11d8c"
+style = "flat"

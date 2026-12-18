@@ -1,0 +1,51 @@
+name = "qiskit-ibm-transpiler"
+url = "https://github.com/Qiskit/qiskit-ibm-transpiler"
+submission_number = 1172
+description = "A library to use the Qiskit Transpiler Service and the AI-powered transpiler passes."
+labels = ["circuit optimization", "cloud service", "AI/LLM"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Transpiler plugin"
+documentation = "https://quantum.cloud.ibm.com/docs/en/guides/ai-transpiler-passes"
+packages = ["https://pypi.org/project/qiskit-ibm-transpiler/"]
+uuid = "97531755-7aaa-4c8d-813d-3a68c058abb4"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/qiskit-ibm-transpiler"
+owner = "Qiskit"
+repo = "qiskit-ibm-transpiler"
+stars = 41
+homepage = "https://pypi.org/project/qiskit-ibm-transpiler/"
+license = "Apache-2.0"
+description = "A library to use the Qiskit Transpiler Service and the AI-powered transpiler passes."
+total_dependent_repositories = 24
+total_dependent_packages = 2
+created_at = 2024-03-06
+last_commit = 2026-12-01
+last_activity = 2026-12-01
+
+[badge]
+url = "https://qisk.it/e-97531755"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-ibm-transpiler"
+version = "0.19.0"
+last_release_date = 2026-12-01
+license = "Apache-2.0"
+description = "A library to use Qiskit IBM Transpiler (https://quantum.cloud.ibm.com/docs/api/qiskit-ibm-transpiler) and the AI transpiler passes (https://quantum.cloud.ibm.com/docs/guides/ai-transpiler-passes)"
+url = "https://pypi.org/project/qiskit-ibm-transpiler/"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/ibm.q.widgets/",
+]
+requires_qiskit = "<3.0.0,>=1.4.2"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 2091
+last_180_days_downloads = 18899

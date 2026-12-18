@@ -1,0 +1,65 @@
+name = "Propagated Noise Absorption (PNA)"
+url = "https://github.com/Qiskit/qiskit-pna"
+submission_number = 976
+description = "Mitigate gate noise in expectation values by propagating the observable through the inverse noise channel."
+labels = ["utility-scale", "error mitigation"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Noise Management"
+documentation = "https://qiskit.github.io/qiskit-pna/"
+packages = ["https://pypi.org/project/qiskit-addon-pna/"]
+uuid = "4cb3b182-7484-445f-897b-ded8e295d755"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/qiskit-pna"
+owner = "Qiskit"
+repo = "qiskit-pna"
+stars = 9
+homepage = "https://quantum.cloud.ibm.com/docs/addons/qiskit-addon-pna"
+license = "Apache-2.0"
+description = "Mitigate gate noise in expectation values by propagating the observable through the inverse noise channel."
+estimated_contributors = 9
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-09-17
+last_commit = 2026-12-14
+last_activity = 2026-12-14
+
+[badge]
+url = "https://qisk.it/e-4cb3b182"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-addon-pna"
+version = "0.2.1"
+last_release_date = 2026-12-08
+license = "Apache-2.0"
+description = "Renamed to qiskit-pna. This final release only installs qiskit-pna."
+url = "https://pypi.org/project/qiskit-addon-pna/"
+development_status = "7 - Inactive"
+status = "active"
+maintainers = ["https://pypi.org/org/qiskit/"]
+requires_qiskit = "<3,>=2.1.2"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 998
+last_180_days_downloads = 14411
+
+[[python]]
+package_name = "qiskit-pna"
+version = "0.3.0"
+license = "Apache-2.0"
+description = "Mitigate a global noise channel by propagating an observable through the anti-noise."
+requires_python = ">=3.10"
+requires_qiskit = "<3,>=2.2"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "hatchling.build"
+source = ["pyproject.toml"]
+deferred = []

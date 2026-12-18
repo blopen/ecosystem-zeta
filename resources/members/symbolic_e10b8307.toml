@@ -1,0 +1,63 @@
+name = "symbolic-qiskit"
+url = "https://github.com/ianchung621/symbolic-qiskit"
+submission_number = 896
+description = "Symbolic simulator for Qiskit circuits using sympy backend, supporting mid-circuit measurement and state inspection."
+license = "Apache-2.0"
+contact_info = "ianchung621@gmail.com"
+affiliations = "National Taiwan University, Physics"
+labels = ["quantum information"]
+interfaces = ["Python"]
+category = "Circuit simulator"
+documentation = "https://github.com/ianchung621/symbolic-qiskit/tree/main/docs"
+packages = ["https://pypi.org/project/symbolic-qiskit/"]
+uuid = "e10b8307-99fd-4d10-a046-3934bf9396a1"
+maturity = "production-ready"
+status = "Alumni"
+
+[github]
+url = "https://github.com/ianchung621/symbolic-qiskit"
+owner = "ianchung621"
+repo = "symbolic-qiskit"
+stars = 2
+license = "Apache-2.0"
+description = "Symbolic simulator for Qiskit circuits using sympy backend, supporting mid-circuit measurement and state inspection."
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-06-20
+last_commit = 2025-06-27
+last_activity = 2026-09-24
+
+[badge]
+url = "https://qisk.it/e-e10b8307"
+style = "flat"
+
+[[pypi]]
+package_name = "symbolic-qiskit"
+version = "0.1.0a1"
+last_release_date = 2025-06-27
+license = "Apache-2.0"
+description = "Symbolic simulator for qiskit circuits using sympy backend, supporting mid-circuit measurement and state inspection."
+url = "https://pypi.org/project/symbolic-qiskit/"
+status = "active"
+maintainers = ["https://pypi.org/user/ianchung621/"]
+requires_qiskit = ">=0"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 18
+last_180_days_downloads = 84
+
+[[checks.G07]]
+since = 2026-09-17
+details = "Last commit was more than 12 months ago. This might be a sign of a project that is not actively maintained. Maybe `member.maturity` should be set as `as-is`"
+importance = "STRONG-RECOMMENDATION"
+
+[[checks.Q03]]
+xfailed = "Issue asking for the cap submitted https://github.com/ianchung621/symbolic-qiskit/issues/1, waiting for a release with the fix"
+xfailed_until = 2027-03-31
+since = 2026-07-09
+details = "The qiskit requirement in the symbolic-qiskit release on PyPI allows a not-yet-released major version of Qiskit"
+discussion = "https://github.com/ianchung621/symbolic-qiskit/issues/1"
+subtest = "pypi:symbolic-qiskit"
+importance = "RECOMMENDATION"

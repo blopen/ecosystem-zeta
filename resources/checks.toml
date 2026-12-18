@@ -1,0 +1,505 @@
+#:schema ./checks-schema.json
+[000]
+title = "Build on, interface with, or extend Qiskit or the IBM Quantum services in a meaningful way"
+description = "Software in the Qiskit Ecosystem should be related to Qiskit projects or to the IBM Quantum services in some meaningful way. Software that manipulates Qiskit data structures (such as transpiler plugins) are good examples of that. So is software that talks to the IBM Quantum Platform through one of its clients: a project that depends on one of those, and not on the `qiskit` package itself, still builds on Qiskit, since those clients submit Qiskit primitives and circuits. The relation does not have to be a dependency in either direction; a project that interoperates with the services (for example by orchestrating jobs that run on them) counts as well. If the connection with Qiskit is not that obvious, consider having a tutorial or how-to guide explaining a use-case for Qiskit users."
+applies_to = "all"
+category = "SUBMISSION"
+importance = "CRITICAL"
+
+[001]
+title = "Have an OSI-approved license"
+applies_to = "all"
+affects = ['member.license', 'member.github.license', 'member.pypi.*.license']
+category = "OSS"
+description = "Projects in the Qiskit Ecosystem (and their packages) must have an OSI-approved license."
+checker = "checkup_general.py::checkup_001"
+importance = "CRITICAL"
+
+[G00]
+title = "Have a clear support expectation and, if actively maintained, show signs of that activity."
+applies_to = "all"
+category = "GENERAL"
+related_to = ["G05"]
+description = "Actively maintained projects should show signs of that. This includes recent activity in the code repository (such as commits, issue responses, or pull requests) as well as reasonably up-to-date package releases. Projects with no observable activity over an extended period may be considered abandoned."
+importance = "CRITICAL"
+checker = "checkup_general.py::checkup_G00"
+
+[COC]
+title = "Adhere to the Qiskit CoC"
+applies_to = "all"
+category = "SUBMISSION"
+description = "Project submitters should adhere to the Qiskit code of conduct. If the submitter is the project maintainer, they can enforce their own code of conduct in addition to the one coming from Qiskit."
+importance = "CRITICAL"
+
+[Q20]
+title = "Be compatible with the Qiskit SDK v2 or newer"
+applies_to = "all"
+category = "GENERAL"
+related_to = ["Q02"]
+description = "If the software depends on Qiskit SDK in some way, there should exist a supported release that is compatible with the Qiskit SDK v2.0 or newer. This applies to Python packages and to other forms of dependencies. A project that publishes no release answers this with the distribution its repository declares or with its requirements file; [Q02] reads all three."
+importance = "CRITICAL"
+checker = "checkup_general.py::checkup_Q20"
+
+[004]
+title = "Maturity property has to exist and be valid"
+description = "`member.maturity` should exist in https://qiskit.github.io/ecosystem/classifications/#maturity"
+applies_to = "all"
+affects = ["member.maturity"]
+category = "SUBMISSION"
+checker = "checkup_classifications.py::checkup_004"
+importance = "IMPORTANT"
+
+[007]
+title = "Interfaces have to exist"
+description = "All `member.interfaces` should exist in https://qiskit.github.io/ecosystem/classifications/#interfaces"
+applies_to = "all"
+affects = ["member.interfaces.*"]
+category = "SUBMISSION"
+checker = "checkup_classifications.py::checkup_007"
+importance = "IMPORTANT"
+
+[008]
+title = "Category has to exist"
+description = "`member.category` should exist in https://qiskit.github.io/ecosystem/classifications/#category"
+applies_to = "all"
+affects = ["member.category"]
+category = "SUBMISSION"
+checker = "checkup_classifications.py::checkup_008"
+importance = "IMPORTANT"
+
+[009]
+title = "Labels have to exist"
+description = "All `member.labels` should exist in https://qiskit.github.io/ecosystem/classifications/#labels"
+applies_to = "all"
+affects = ["member.labels.*"]
+category = "SUBMISSION"
+checker = "checkup_classifications.py::checkup_009"
+importance = "IMPORTANT"
+
+[010]
+title = "member.name should not include the substring 'test'"
+description = "Projects in the Qiskit Ecosystem should be related"
+applies_to = "all"
+affects = ["member.name"]
+category = "SUBMISSION"
+checker = "checkup_name.py::checkup_010"
+importance = "IMPORTANT"
+
+[011]
+title = "Do not repeat URLs in the submission"
+description = "Having the same URL for, for example member.website and member.documentation is unnecessary. Keep the better fit and remove the other one."
+applies_to = "all"
+affects = [
+  "member.website",
+  "member.url",
+  "member.documentation",
+  "member.packages.*",
+]
+category = "SUBMISSION"
+importance = "STRONG-RECOMMENDATION"
+
+[012]
+title = "URLs must exist"
+description = "URLs must not return 404s or other forms of permanent errors. Redirects are accepted."
+applies_to = "all"
+affects = [
+  "member.website",
+  "member.url",
+  "member.documentation",
+  "member.packages.*",
+  "member.pypi.*.url",
+]
+category = "SUBMISSION"
+importance = "IMPORTANT"
+
+[013]
+title = "URLs use a secure scheme"
+description = "All the URLs must use HTTPS (HyperText Transfer Protocol Secure) scheme."
+applies_to = "all"
+affects = [
+  "member.website",
+  "member.url",
+  "member.documentation",
+  "member.packages.*",
+  "member.pypi.*.url",
+]
+checker = "checkup_url.py::CheckupURLs::checkup_013"
+category = "SUBMISSION"
+importance = "IMPORTANT"
+
+[014]
+title = "Description too long"
+description = "Member description cannot be longer than 135 characters because of front-end design limitations."
+applies_to = "all"
+affects = ["member.description"]
+checker = "checkup_description.py::checkup_014"
+category = "SUBMISSION"
+importance = "IMPORTANT"
+
+[015]
+title = "URL should not point to a GitHub organization"
+applies_to = "all"
+affects = ['member.url']
+category = "SUBMISSION"
+description = "The `member.url` field should not point to a GitHub organization page. It should link to the source code page, not the parent organization."
+importance = "IMPORTANT"
+checker = "checkup_general.py::checkup_015"
+
+[016]
+title = "URL should exist"
+applies_to = "all"
+affects = [
+  'member.url',
+  'member.website',
+  'member.documentation',
+  'member.packages.*',
+]
+category = "SUBMISSION"
+description = "The fields with URLs should not return 404s."
+importance = "CRITICAL"
+checker = "checkup_general.py::checkup_016"
+
+[025]
+title = "Documentation link has redundant suffix"
+description = "Links like https://qiskit-banana-compiler.readthedocs.io/en/latest/ do not need the /en/latest suffix."
+applies_to = "all"
+affects = ["member.documentation"]
+checker = "checkup_url.py::CheckupURLs::checkup_025"
+category = "SUBMISSION"
+importance = "RECOMMENDATION"
+
+[026]
+title = "The /README.md file is not documentation"
+description = "It is fine to leave the `member.documentation` field empty. Pointing to the README.md file is not necessary."
+applies_to = "all"
+affects = ["member.documentation"]
+checker = "checkup_url.py::CheckupURLs::checkup_026"
+category = "SUBMISSION"
+importance = "RECOMMENDATION"
+
+[027]
+title = "Website should not be GitHub repository or PyPI URL"
+description = "The `member.website` field should point to the project's website instead of the GitHub repository or a PyPI project page."
+applies_to = "all"
+affects = ["member.website"]
+checker = "checkup_url.py::CheckupURLs::checkup_027"
+category = "SUBMISSION"
+importance = "STRONG-RECOMMENDATION"
+
+[G05]
+title = "Archived GitHub repository should be declared `as-is`"
+applies_to = "GitHub projects"
+affects = ['github.archived', 'member.maturity']
+category = "ACTIVITY"
+description = "An archived GitHub repository cannot be maintained anymore, so the project should declare `member.maturity` as `as-is`, the only maturity that states no active maintenance expectations. Every other maturity, `deprecated` included, is checked: a project that is still offered for use should not have its repository archived."
+importance = "CRITICAL"
+checker = "checkup_github.py::checkup_G05"
+
+[G06]
+title = "Have maintainer activity within the last 6 months"
+applies_to = "GitHub projects"
+affects = ['member.github.last_activity']
+category = "ACTIVITY"
+description = "Projects available on GitHub should have some activity within the last 6 months, such as somebody starring the repository. The lack of this kind of activity might signal a dormant project. This check up does not apply to projects that declare no maintenance expectations (`member.maturity` is `as-is` or `deprecated`)."
+importance = "RECOMMENDATION"
+checker = "checkup_github.py::checkup_G06"
+
+[G07]
+title = "Have a commit within the last 12 months"
+applies_to = "GitHub projects"
+affects = ['member.github.last_commit']
+category = "ACTIVITY"
+description = "Projects available on GitHub should have commit activity within the last 12 months. The lack of this kind of activity might signal a dormant project. This check up does not apply to projects that declare no maintenance expectations (`member.maturity` is `as-is` or `deprecated`)."
+importance = "STRONG-RECOMMENDATION"
+checker = "checkup_github.py::checkup_G07"
+
+[G08]
+title = "Unmaintained projects should be archived in GitHub repository"
+applies_to = "GitHub projects"
+affects = ['github.archived', 'member.maturity']
+category = "ACTIVITY"
+description = "Projects that are not maintained (that is, `member.maturity` is `as-is` or `deprecated`) should archive their GitHub repositories to signal other users and developers that issues or PRs are not going to be addressed."
+importance = "NICE-TO-HAVE"
+cure_period_in_days = 270
+checker = "checkup_github.py::checkup_G08"
+
+[G09]
+title = "GitHub is not detecting the repository license"
+applies_to = "GitHub projects"
+affects = ['github.license']
+category = "OSS"
+description = "GitHub cannot detect the repository license"
+importance = "RECOMMENDATION"
+checker = "checkup_github.py::checkup_G09"
+
+[G10]
+title = "The repository license is not (probably) OSI-approved"
+applies_to = "GitHub projects"
+affects = ['github.license']
+category = "OSS"
+description = "GitHub detects a license for the repository, but its SPDX identifier is not one of the OSI-approved ones. This might be a sign that the project is not open source, or that the license is declared in a way that automatic detection cannot match. The case where GitHub detects no license at all is [G09] instead."
+importance = "IMPORTANT"
+checker = "checkup_github.py::checkup_G10"
+
+[G11]
+title = "unmaintained projects should be archived when the repository is on an IBM-controlled organization"
+applies_to = "GitHub projects"
+affects = ['github.archived', 'member.maturity', 'member.github.owner']
+category = "ACTIVITY"
+related_to = ["G08"]
+description = "Like [G08], projects that are not maintained (that is, `member.maturity` is `as-is` or `deprecated`) should archive their GitHub repositories. When the repository lives in a GitHub organization controlled by IBM, there is nothing standing in the way of doing it, so the recommendation is a stronger one."
+importance = "STRONG-RECOMMENDATION"
+checker = "checkup_github.py::checkup_G11"
+
+[G12]
+title = "Have a commit within the last (age * 2/3) months"
+applies_to = "GitHub projects"
+affects = ['member.github.last_commit']
+category = "ACTIVITY"
+related_to = ['G07']
+cure_period_in_days = 60
+description = "Projects whose GitHub repository is less than 12 months old should have commit activity within the last two thirds of the age of that repository, and in any case within the last 2 months. A project that stops committing this early has little track record to fall back on. Older repositories are covered by the flat window of `[G07]` instead. This check up does not apply to projects that declare no maintenance expectations (`member.maturity` is `as-is` or `deprecated`)."
+importance = "IMPORTANT"
+checker = "checkup_github.py::checkup_G12"
+
+
+[G14]
+title = "Have `qiskit` among the GitHub repository topics"
+applies_to = "GitHub projects"
+affects = ['member.github.topics']
+category = "BEST-PRACTICE"
+description = "The GitHub repository should carry `qiskit` among its topics, so that it is listed in [github.com/topics/qiskit](https://github.com/topics/qiskit). That page is where somebody browsing GitHub rather than this catalog finds the project, and a repository that does not declare the topic is missing from it. [000] asks a project to be related to Qiskit or to the IBM Quantum services; this one asks the repository to say so where GitHub can index it. A repository that declares no topic at all is not reported until its topics are recorded. This check up does not apply to projects that declare no maintenance expectations (`member.maturity` is `as-is` or `deprecated`)."
+importance = "NICE-TO-HAVE"
+checker = "checkup_github.py::checkup_G14"
+
+[G15]
+title = "Have a description on the GitHub repository"
+applies_to = "GitHub projects"
+affects = ['member.github.description']
+category = "BEST-PRACTICE"
+related_to = ['G14']
+description = "The GitHub repository should have a description, the \"About\" line that introduces the project on its repository page and in every GitHub search result, topic page and organization listing it appears in. A repository without one shows a blank where every other project has a sentence. This is about the description the repository declares, not `member.description`, which [014] checks the length of. This check up does not apply to projects that declare no maintenance expectations (`member.maturity` is `as-is` or `deprecated`)."
+importance = "NICE-TO-HAVE"
+checker = "checkup_github.py::checkup_G15"
+
+[G16]
+title = "Unmaintained projects should have a commit within the last 2 years"
+applies_to = "GitHub projects that declare no maintenance expectations"
+affects = ['member.github.last_commit', 'member.maturity']
+category = "ACTIVITY"
+related_to = ['G07', 'G08', 'G11']
+description = "Declaring no maintenance expectations (`member.maturity` is `as-is` or `deprecated`) exempts a project from the activity check ups [G06], [G07] and [G12], which ask a maintained project for recent work. It does not exempt it from belonging to the ecosystem. After two years without a single commit, the project is retired to Alumni. This is the one activity check up that applies *only* to projects with no maintenance expectations, since [G07] already asks every other project for a commit within 12 months."
+importance = "CRITICAL"
+checker = "checkup_github.py::checkup_G16"
+
+[O01]
+title = "Have a license"
+applies_to = "all"
+affects = ['member.license']
+category = "OSS"
+description = "Projects must have a license, somewhere."
+checker = "checkup_license.py::checkup_O01"
+importance = "CRITICAL"
+
+[I00]
+title = "IBM-maintained project not in an IBM-controlled GitHub organization"
+applies_to = "IBM-maintained projects"
+affects = ['member.github.owner', 'member.ibm_maintained']
+category = "OSS"
+description = "Projects that are maintained by IBM should live in a GitHub organization that is controlled by IBM. This allows, for example, projects to be archived once they are no longer maintained."
+importance = "CRITICAL"
+checker = "checkup_ibm_maintained.py::checkup_I00"
+
+[PQ1]
+title = "Be installable with qiskit>=1.0"
+applies_to = "Python packages"
+affects = ['member.pypi.*.compatible_with_qiskit_v1']
+checker = "checkup_pypi.py::checkup_PQ1"
+category = "OUT-OF-DATE"
+description = "Python packages that depend on Qiskit SDK, there should exist a supported release that is compatible with the Qiskit SDK v1.0 or newer."
+discussion = "https://github.com/Qiskit/ecosystem/issues/1144"
+importance = "LEGACY"
+
+[P00]
+title = "Python package license-related metadata should refer to an OSI-approved license"
+applies_to = "Python packages"
+affects = ['member.pypi.*.license']
+category = "OSS"
+description = "The license-related metadata in PyPA should be an OSI-approved open-source license."
+importance = "CRITICAL"
+
+[P11]
+title = "Production-ready projects should have, at least, one stable Python package"
+applies_to = "Python packages"
+affects = ['member.pypi.*.development_status', 'member.maturity']
+category = "OUT-OF-DATE"
+description = "If the project maturity level is production-ready then, at least one of the Python packages should have a Development Status classifier that is `None`, `Production/Stable`, or `Mature`."
+checker = "checkup_pypi.py::checkup_P11"
+importance = "STRONG-RECOMMENDATION"
+
+[P12]
+title = "PyPI package without license"
+applies_to = "Python packages"
+affects = ['member.pypi.*.license']
+category = "OSS"
+description = "The Python package does not have a license declared in PyPI."
+importance = "RECOMMENDATION"
+checker = "checkup_pypi.py::checkup_P12"
+
+[P13]
+title = "The license declared in PyPI is (probably) not OSI-approved"
+applies_to = "Python packages"
+affects = ['member.pypi.*.license']
+category = "OSS"
+description = "The license declared in PyPI by every Python package of the project should be an OSI-approved open-source license. The check up matches the declared license against the SPDX identifiers of the OSI-approved ones, so a license spelled in an unusual way can fail it without the project being any less open source. A package declaring no license at all is [P12] instead."
+checker = "checkup_pypi.py::checkup_P13"
+importance = "IMPORTANT"
+
+[J00]
+title = "Julia package without license"
+applies_to = "Julia packages"
+affects = ['member.julia.*.license']
+category = "OSS"
+description = "Every Julia package of the project should declare a license in its metadata. This is about what the package publishes: a repository can have a LICENSE file and still ship packages that declare nothing."
+importance = "RECOMMENDATION"
+checker = "checkup_julia.py::checkup_J00"
+
+[J01]
+title = "The license declared in Julia is (probably) not OSI-approved"
+applies_to = "Julia packages"
+affects = ['member.julia.*.license']
+category = "OSS"
+description = "The license declared by every Julia package of the project should be an OSI-approved open-source license. The check up matches the declared license against the SPDX identifiers of the OSI-approved ones, so a license spelled in an unusual way can fail it without the project being any less open source. A package declaring no license at all is [J00] instead."
+checker = "checkup_julia.py::checkup_J01"
+importance = "IMPORTANT"
+
+[S00]
+title = "The license declared in the repository is (probably) not OSI-approved"
+applies_to = "pip-installable repositories"
+affects = ['member.python.*.license']
+category = "OSS"
+description = "The license every distribution declares in its packaging manifests should be an OSI-approved open-source license. The check up matches the declared license against the SPDX identifiers of the OSI-approved ones, so a license spelled in an unusual way can fail it without the project being any less open source. A distribution that declares no license is not a check up here: the repository is what gets installed, and [G09] already asks the repository for one."
+checker = "checkup_python.py::checkup_S00"
+importance = "IMPORTANT"
+
+[Q02]
+title = "Be installable with qiskit>=2.0"
+applies_to = "projects that declare a qiskit dependency"
+affects = [
+  'member.pypi.*.compatible_with_qiskit_v2',
+  'member.python.*.compatible_with_qiskit_v2',
+  'member.requirements.*.compatible_with_qiskit_v2',
+]
+category = "OUT-OF-DATE"
+related_to = ["Q20", "Q03"]
+description = "If the project depends on Qiskit SDK, what it requires should allow v2.0 or newer. This is asked of every place a project can declare its qiskit dependency: a published distribution, a packaging manifest in the repository, and a requirements file. A project can be compatible in its latest release and not in its source, which is what anybody installing from the repository gets, so each one is read on its own. It replaces [PQ2], [S01] and [R01], one per section, which were the same question asked three times."
+checker = "checkup_general.py::checkup_Q02"
+importance = "IMPORTANT"
+
+[Q03]
+title = "Have a cap on the major version for the qiskit dependency"
+applies_to = "projects that declare a qiskit dependency"
+affects = [
+  'member.pypi.*.requires_qiskit',
+  'member.python.*.requires_qiskit',
+  'member.requirements.*.requires_qiskit',
+]
+category = "BEST-PRACTICE"
+related_to = ["Q04", "Q20"]
+description = "As Qiskit follows semantic versioning, a dependency with no cap for the eventual next major version gives no guarantee that the project will keep working after a major release. This is asked of every place a project can declare its qiskit dependency: a published distribution, a packaging manifest in the repository, and a requirements file. It replaces [P10], [S02] and [R02], one per section, which were the same question asked three times."
+checker = "checkup_general.py::checkup_Q03"
+importance = "RECOMMENDATION"
+
+[Q04]
+title = "Not depend on a pre-release of Qiskit"
+applies_to = "projects that declare a qiskit dependency"
+affects = [
+  'member.pypi.*.requires_qiskit',
+  'member.python.*.requires_qiskit',
+  'member.requirements.*.requires_qiskit',
+]
+category = "BEST-PRACTICE"
+related_to = ["Q03"]
+description = "A qiskit dependency should be written against released stable versions. A specifier that names a pre-release, like `qiskit>=1.3.0rc1`, enables pre-releases for that dependency: an installation gets the next release candidate as soon as it is published, which is a Qiskit nobody has tested the project against, and a release candidate becomes what the project reports as the highest Qiskit it supports. Depending on a release candidate is a reasonable thing to do while it is the only version with the feature the project needs; once the final version is out, the specifier should point at it."
+checker = "checkup_general.py::checkup_Q04"
+importance = "RECOMMENDATION"
+
+[O02]
+title = "member.license is not OSI-approved license"
+applies_to = "all"
+affects = ['member.license']
+category = "SUBMISSION"
+description = "member.license could not be found among the OSI-approved licenses."
+checker = "checkup_license.py::checkup_O02"
+importance = "IMPORTANT"
+
+[020]
+title = "Primitive interface should be v2-compatible"
+applies_to = 'label:"Compute provider"'
+category = "OUT-OF-DATE"
+description = "If the project implements a Qiskit primitive interface, it should be compatible with the V2 primitives API."
+importance = "CRITICAL"
+
+[[importance]]
+name = "CRITICAL"
+description = "This is a must-pass and there is no room for negotiation. Failing this test results in immediate removal."
+cure_period_in_days = 0
+icon = "material-close-outline"
+
+[[importance]]
+name = "IMPORTANT"
+description = "If this check is on a candidate, the merge won't happen until the check passes. If it affects an existing member, there will be a cure period for fixing it."
+cure_period_in_days = 90
+icon = "material-alert-octagram-outline"
+
+[[importance]]
+name = "STRONG-RECOMMENDATION"
+description = "This is a strong recommendation that can be waived if there is a really really good reason for it."
+cure_period_in_days = 90
+icon = "material-alert-rhombus-outline"
+
+[[importance]]
+name = "RECOMMENDATION"
+description = "This is a recommendation. You might have to argue why this check does not apply to a specific project."
+cure_period_in_days = 180
+icon = "material-alert-circle-outline"
+
+[[importance]]
+name = "NICE-TO-HAVE"
+description = "This is a nice-to-have. Probably a good idea to fix it, but not a big deal if it is not fixed."
+cure_period_in_days = 270
+icon = "material-heart-circle-outline"
+
+[[importance]]
+name = "LEGACY"
+description = "This validation no longer applies."
+cure_period_in_days = -1
+icon = "material-archive-alert-outline"
+
+[[categories]]
+name = "SUBMISSION"
+description = "Validations done once when a project is submitted."
+
+[[categories]]
+name = "METADATA"
+description = "There is an issue about the member metadata used in the ecosystem. It is not an upstream error."
+
+[[categories]]
+name = "GENERAL"
+description = """General criteria that might be implemented differently, depending on the project. Check the "related to" validations to see which might apply to a specific repository, software, or package."""
+
+[[categories]]
+name = "ACTIVITY"
+description = "The project might not have a level of activity to be considered well-maintained."
+
+[[categories]]
+name = "OSS"
+description = "There is an issue with some of the open-source aspect of the project."
+
+[[categories]]
+name = "OUT-OF-DATE"
+description = "The project might not follow the last best-practices or connects to Qiskit in a way that is considered old-fashioned, currently unsupported, or deprecated."
+
+[[categories]]
+name = "BEST-PRACTICE"
+description = "The project might not follow software general best-practices."

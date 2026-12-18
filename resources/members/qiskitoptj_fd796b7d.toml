@@ -1,0 +1,45 @@
+name = "QiskitOpt.jl"
+url = "https://github.com/JuliaQUBO/QiskitOpt.jl"
+description = "QiskitOpt.jl is a Julia package that exports a JuMP wrapper for qiskit-optimization."
+license = "MIT"
+contact_info = "pedrox@cos.ufrj.br, pedroripper@psr-inc.com, tiago@psr-inc.com, joaquim@psr-inc.com, dbernalneira@usra.edu"
+affiliations = "@psrenergy and USRA"
+labels = ["optimization"]
+interfaces = ["Julia"]
+created_at = 2023-01-13
+category = "Application"
+packages = ["https://juliahub.com/ui/Packages/General/QiskitOpt"]
+uuid = "fd796b7d-2775-4ece-89f0-778066552014"
+maturity = "production-ready"
+
+[github]
+url = "https://github.com/JuliaQUBO/QiskitOpt.jl"
+owner = "JuliaQUBO"
+repo = "QiskitOpt.jl"
+stars = 13
+license = "MIT"
+description = "JuMP wrapper for IBMQ Optimization Algorithms (ft QUBODrivers.jl)"
+estimated_contributors = 3
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2023-01-10
+last_commit = 2026-11-10
+last_activity = 2026-11-10
+topics = ["julia", "jump", "qiskit", "quantum-optimization"]
+
+[badge]
+url = "https://qisk.it/e-fd796b7d"
+style = "flat"
+
+[[julia]]
+package_name = "QiskitOpt"
+registry = "General"
+version = "0.8.0"
+license = "MIT"
+release_date = 2026-10-01
+requires_julia = ["1.10.0 - 1"]
+juliahub_url = "https://juliahub.com/ui/Packages/General/QiskitOpt"
+uuid = "81b20daf-e62b-4502-a0d1-aa084de80e33"
+estimated_unique_users = 20
+monthly_downloads = 9
+total_downloads = 303

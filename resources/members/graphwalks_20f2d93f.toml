@@ -1,0 +1,67 @@
+name = "Qiskit Graph Walks"
+url = "https://github.com/RexRowan/Qiskit-Graph-Walks"
+submission_number = 1295
+description = "Quantum walk algorithms for graph problems, built on Qiskit."
+contact_info = "titaniumdavinci@gmail.com"
+labels = [
+  "quantum information",
+  "research",
+  "circuit building",
+  "physics",
+  "Hamiltonian simulation",
+]
+interfaces = ["Python"]
+category = "Application"
+documentation = "https://github.com/RexRowan/Qiskit-Graph-Walks/blob/main/docs/algorithms.md"
+packages = ["https://pypi.org/project/qiskit-graph-walks/"]
+uuid = "20f2d93f-6480-4771-b844-ebb9ce3f4375"
+maturity = "experimental"
+status = "Under revision"
+
+[github]
+url = "https://github.com/RexRowan/Qiskit-Graph-Walks"
+owner = "RexRowan"
+repo = "Qiskit-Graph-Walks"
+stars = 0
+license = "Apache-2.0"
+description = "Quantum walk algorithms for graph problems, built on Qiskit."
+created_at = 2026-08-12
+last_commit = 2026-08-13
+last_activity = 2026-08-13
+topics = ["graph", "qiskit", "quantum-algorithms"]
+
+[badge]
+url = "https://qisk.it/e-20f2d93f"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-graph-walks"
+version = "0.1.0"
+last_release_date = 2026-08-12
+license = "Apache-2.0"
+description = "Quantum walk algorithms for graph problems (spatial search, isomorphism testing) built on Qiskit."
+url = "https://pypi.org/project/qiskit-graph-walks/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = ["https://pypi.org/user/MeanMachineRex/"]
+requires_qiskit = ">=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 20
+last_180_days_downloads = 204
+
+[[checks.G12]]
+since = 2026-11-14
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
+
+[[checks.Q03]]
+xfailed = "The cap is already in the repository (https://github.com/RexRowan/Qiskit-Graph-Walks/commit/4c5f72cd7d63748f8c36f4314fd44e7dcbd022a9), waiting for a release with the fix"
+xfailed_until = 2027-01-31
+since = 2026-08-18
+details = "The qiskit requirement in the qiskit-graph-walks release on PyPI allows a not-yet-released major version of Qiskit"
+discussion = "https://github.com/RexRowan/Qiskit-Graph-Walks/commit/4c5f72cd7d63748f8c36f4314fd44e7dcbd022a9"
+subtest = "pypi:qiskit-graph-walks"
+importance = "RECOMMENDATION"

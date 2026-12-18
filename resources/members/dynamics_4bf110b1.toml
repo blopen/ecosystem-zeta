@@ -1,0 +1,60 @@
+name = "Qiskit Dynamics"
+url = "https://github.com/qiskit-community/qiskit-dynamics"
+description = "Build, transform, and solve time-dependent quantum systems."
+license = "Apache-2.0"
+labels = ["physics", "Hamiltonian simulation"]
+interfaces = ["Python"]
+ibm_maintained = true
+created_at = 2021-08-13
+category = "Application"
+documentation = "https://qiskit-community.github.io/qiskit-dynamics/"
+packages = ["https://pypi.org/project/qiskit-dynamics/"]
+uuid = "4bf110b1-5e54-4540-8338-d7d0fb7801d0"
+maturity = "experimental"
+status = "Alumni"
+
+[github]
+url = "https://github.com/qiskit-community/qiskit-dynamics"
+owner = "qiskit-community"
+repo = "qiskit-dynamics"
+stars = 118
+homepage = "https://qiskit-community.github.io/qiskit-dynamics/"
+license = "Apache-2.0"
+description = "DEPRECATED - Tools for building and solving models of quantum systems in Qiskit"
+total_dependent_repositories = 0
+total_dependent_packages = 0
+archived = true
+last_commit = 2025-10-07
+last_activity = 2026-06-01
+
+[badge]
+url = "https://qisk.it/e-4bf110b1"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-dynamics"
+version = "0.6.0"
+last_release_date = 2025-10-07
+license = "Apache-2.0"
+description = "Qiskit ODE solver"
+url = "https://pypi.org/project/qiskit-dynamics/"
+status = "archived"
+maintainers = ["https://pypi.org/org/qiskit/"]
+requires_qiskit = "<=1.3"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = false
+highest_supported_qiskit_release_date = 2024-11-29
+highest_supported_qiskit_version = "1.3.0"
+last_month_downloads = 1916
+last_180_days_downloads = 12125
+
+[[checks.G05]]
+since = 2026-04-23
+details = "GitHub repository https://github.com/qiskit-community/qiskit-dynamics archived and project is not `as-is`"
+importance = "CRITICAL"
+
+[[checks.Q02]]
+since = 2026-04-30
+details = "The qiskit requirement in the qiskit-dynamics release on PyPI is not compatible with Qiskit SDK v2"
+subtest = "pypi:qiskit-dynamics"
+importance = "IMPORTANT"

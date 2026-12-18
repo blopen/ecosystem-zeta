@@ -1,13 +1,29 @@
+# This code is part of Qiskit.
+#
+# (C) Copyright IBM 2023.
+#
+# This code is licensed under the Apache License, Version 2.0. You may
+# obtain a copy of this license in the LICENSE.txt file in the root directory
+# of this source tree or at https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Any modifications or derivative works of this code must retain this
+# copyright notice, and modified files need to carry a notice indicating
+# that they have been altered from the originals.
+
 """CliCI class for controlling all CLI functions."""
 
-from __future__ import annotations
-
-
+import traceback
+import sys
+import os
 from pathlib import Path
 
-from ecosystem.daos import DAO
-from ecosystem.utils import parse_submission_issue
-from ecosystem.utils.utils import set_actions_output
+from slugify import slugify
+
+from ecosystem.check import checker_nodeid, parse_exclusions
+from ecosystem.dao import DAO
+from ecosystem.submission_parser import parse_submission_issue
+from ecosystem.error_handling import set_actions_output
+from ecosystem.validation import validate_member
 
 
 class CliCI:
@@ -17,23 +33,151 @@ class CliCI:
     Each public method of this class is CLI command
     and arguments for method are options/flags for this command.
 
-    Ex: `python manager.py ci parser_issue --body="<SOME_MARKDOWN>"`
+    Ex: `python manager.py ci add_member_from_issue --body="<SOME_MARKDOWN>"`
     """
 
     @staticmethod
-    def add_member_from_issue(body: str, *, resources_dir: str | None = None) -> None:
+    def add_member_from_issue(
+        body: str, *, number: int | None = None, resources_dir: str | None = None
+    ) -> None:
         """Parse an issue created from the issue template and add the member to the database
 
         Args:
             body: body of the created issue
+            number: issue number. optional.
             resources_dir: (For testing) Path to the working directory
 
         Returns:
             None (side effect is updating database and writing actions output)
         """
+        env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
+        resources_dir = Path(
+            resources_dir or env_resources_dir or (Path.cwd() / "resources")
+        )
 
-        resources_dir = Path(resources_dir or (Path.cwd() / "ecosystem/resources"))
-
-        parsed_result = parse_submission_issue(body)
+        parsed_result = parse_submission_issue(body, number)
         DAO(path=resources_dir).write(parsed_result)
         set_actions_output([("SUBMISSION_NAME", parsed_result.name)])
+        set_actions_output([("SUBMISSION_SHORT_UUID", parsed_result.short_uuid)])
+
+    @staticmethod
+    def create_sections(
+        member_id: str | None = None, resources_dir: str | None = None
+    ) -> None:
+        """unfolds all the sections for the projects
+
+        Args:
+            member_id: loads the file ../resources/*_<member_id>.toml
+            resources_dir: optional. Path to resource directory.
+        Returns:
+            None (side effect is updating database and writing actions output)
+        """
+        env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
+        resources_dir = Path(
+            resources_dir or env_resources_dir or (Path.cwd() / "resources")
+        )
+
+        dao = DAO(path=resources_dir)
+        for member in dao.get_all(member_id):
+            member.upsert_sections()
+            dao.write(member)
+
+    @staticmethod
+    def validate_member(
+        member_id: str, exclude: str = None, *, resources_dir: str | None = None
+    ) -> None:
+        """TODO
+
+        Args:
+            member_id: loads the file ../resources/*_<member_id>.toml
+            exclude: like `-e "recommendation, legacy, best_practice"`. They can be a check up
+             category or importance. Excluding here means, "do not exit with error if a failure
+             in this category". The values are slugified, like in `CliMembers.update_status`.
+
+        Returns:
+            None (it has no side-effect)
+        """
+        env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
+        resources_dir = Path(
+            resources_dir or env_resources_dir or (Path.cwd() / "resources")
+        )
+        exclude_set = parse_exclusions(exclude)
+        dao = DAO(path=resources_dir)
+        for member in dao.get_all(member_id):
+            report = validate_member(member, verbose_level="-v")
+            exit_failed = False
+            if report.exitcode == 0:
+                print(f"::notice::  {member.name} ({member.name_id}) ✅")
+                if report.xfailed:
+                    print("::group:: some expected fail ☑️")
+                    for xfailed in report.xfailed:
+                        print(
+                            f"::notice:: {checker_nodeid(xfailed.nodeid)} - "
+                            f"{xfailed.wasxfail}️"
+                        )
+                    print("::endgroup::")
+            else:
+                for test in report.failed:
+                    if (
+                        slugify(report.checktoml.category_by_pytest_node(test.nodeid))
+                        in exclude_set
+                        or slugify(
+                            report.checktoml.importance_by_pytest_node(test.nodeid)
+                        )
+                        in exclude_set
+                    ):
+                        print(
+                            f"::warning:: {member.name} ({member.name_id}) - "
+                            f"{checker_nodeid(test.nodeid)} failed ❎️ "
+                            "(but not hard block) \n"
+                        )
+                        continue
+                    print(
+                        f"::error:: {member.name} ({member.name_id}) - "
+                        f"{checker_nodeid(test.nodeid)} failed ❌\n"
+                    )
+                    exit_failed = True
+                    print(f"::group:: {test.longreprtext}")
+                    print("::endgroup::")
+            if exit_failed:
+                sys.exit(report.exitcode)
+
+    @staticmethod
+    def update_member_data(
+        member_id: str | None = None, resources_dir: str | None = None
+    ) -> None:
+        """Update all the member dynamic data"""
+        env_resources_dir = os.getenv("ECOSYSTEM_RESOURCES_DIR")
+        resources_dir = Path(
+            resources_dir or env_resources_dir or (Path.cwd() / "resources")
+        )
+        to_update = [
+            "github",
+            "pypi",
+            "crates",
+            "cargo",
+            "julia",
+            "python",
+            "requirements",
+            "badge",
+        ]
+        dao = DAO(path=resources_dir)
+        for member in dao.get_all(member_id):
+            print(f"\n::group:: {member.name}️ ({member.name_id})")
+            if member.is_alumni:
+                print("member.is_alumni, so skip")
+                print("::endgroup::")
+                continue
+            for update_method_str in to_update:
+                print(f"Updating {update_method_str}️")
+                update_method = getattr(member, f"update_{update_method_str}")
+                try:
+                    update_method()
+                    dao.update(member.name_id, member=member)
+                except Exception as e:
+                    print(
+                        f"\n::warning file={resources_dir}/members/{member.name_id}.toml::Error "
+                        f"updating {member.name_id} when {update_method_str}️ - {e}"
+                    )
+                    print(traceback.format_exc())
+            print("::endgroup::")

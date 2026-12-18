@@ -1,0 +1,53 @@
+name = "Qiskit SAT Synthesis"
+url = "https://github.com/qiskit-community/qiskit-sat-synthesis"
+submission_number = 683
+description = "Synthesis plugins for Cliffords, linear functions, permutations, and more."
+license = "Apache-2.0"
+contact_info = "alexi@il.ibm.com"
+affiliations = "IBM"
+labels = ["high-level synthesis"]
+interfaces = ["Python"]
+category = "Transpiler plugin"
+documentation = "https://github.com/qiskit-community/qiskit-sat-synthesis/blob/main/notebooks/using-qiskit-sat-synthesis.ipynb"
+packages = ["https://pypi.org/project/qiskit-sat-synthesis/"]
+uuid = "2e6b95b1-5046-4a83-8842-c0b6ea36ec12"
+maturity = "production-ready"
+
+[github]
+url = "https://github.com/qiskit-community/qiskit-sat-synthesis"
+owner = "qiskit-community"
+repo = "qiskit-sat-synthesis"
+stars = 12
+license = "Apache-2.0"
+description = "Collection of SAT-based synthesis methods for Qiskit"
+estimated_contributors = 3
+total_dependent_repositories = 2
+total_dependent_packages = 0
+created_at = 2024-03-14
+last_commit = 2026-11-06
+last_activity = 2026-12-01
+topics = ["qiskit"]
+
+[badge]
+url = "https://qisk.it/e-2e6b95b1"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-sat-synthesis"
+version = "0.0.3"
+last_release_date = 2026-11-06
+license = "Apache-2.0"
+description = "Sat-based synthesis plugins for Qiskit"
+url = "https://pypi.org/project/qiskit-sat-synthesis/"
+status = "active"
+maintainers = [
+  "https://pypi.org/org/qiskit/",
+  "https://pypi.org/user/alexanderivrii/",
+]
+requires_qiskit = "<3,>=2.5.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 74
+last_180_days_downloads = 350

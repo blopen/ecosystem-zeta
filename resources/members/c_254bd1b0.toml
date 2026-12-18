@@ -1,0 +1,47 @@
+name = "Qiskit C++"
+url = "https://github.com/Qiskit/qiskit-cpp"
+contact_info = "qiskit@us.ibm.com"
+labels = ["quantum information", "circuit optimization", "circuit building"]
+interfaces = ["C++"]
+ibm_maintained = true
+category = "Language binding"
+documentation = "https://quantum.cloud.ibm.com/docs/en/api/qiskit-c"
+packages = []
+uuid = "254bd1b0-409a-42fc-a104-2d8eb8a0b22d"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/qiskit-cpp"
+owner = "Qiskit"
+repo = "qiskit-cpp"
+stars = 42
+license = "Apache-2.0"
+description = "Qiskit C++ is an opensource interface to quantum centric supercomputing, compatible interface to Qiskit in C++"
+estimated_contributors = 8
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-02-06
+last_commit = 2026-11-27
+last_activity = 2026-11-27
+topics = ["cpp", "qiskit", "quantum-computing", "supercomputing"]
+
+[badge]
+url = "https://qisk.it/e-254bd1b0"
+style = "flat"
+
+[[requirements]]
+file = "requirements-dev.txt"
+requires_qiskit = "<3,>=2.1.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[requirements]]
+file = "requirements.txt"
+requires_qiskit = "<3,>=2.1.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"

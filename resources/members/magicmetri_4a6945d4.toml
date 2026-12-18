@@ -1,0 +1,54 @@
+name = "Qiskit Magic Metrics"
+url = "https://github.com/RexRowan/Qiskit-Magic-Metrics"
+submission_number = 1358
+description = "Exact, stabilizer-accelerated magic and multipartite entanglement metrics for Qiskit, as composable PassManager passes."
+contact_info = "titaniumdavinci@gmail.com"
+labels = ["quantum information", "research"]
+interfaces = ["Python"]
+category = "Tooling"
+packages = []
+uuid = "4a6945d4-e435-495a-b4cb-fefe6be7c5aa"
+maturity = "experimental"
+status = "Under revision"
+
+[github]
+url = "https://github.com/RexRowan/Qiskit-Magic-Metrics"
+owner = "RexRowan"
+repo = "Qiskit-Magic-Metrics"
+stars = 0
+license = "Apache-2.0"
+description = "Exact, stabilizer-accelerated magic and multipartite entanglement metrics for Qiskit, as composable PassManager passes."
+created_at = 2026-09-01
+last_commit = 2026-09-02
+last_activity = 2026-09-02
+topics = ["quantum-information"]
+
+[badge]
+url = "https://qisk.it/e-4a6945d4"
+style = "flat"
+
+[[python]]
+package_name = "qiskit-magic-metrics"
+version = "0.0.0.dev0"
+license = "Apache-2.0"
+description = "Exact, stabilizer-accelerated resource and entanglement metrics for Qiskit, as composable PassManager passes."
+requires_python = ">=3.9"
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []
+
+[[checks.G12]]
+since = 2026-12-03
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
+
+[[checks.G14]]
+xfailed = "membership predates the checkup"
+since = 2026-11-01
+details = "`qiskit` is not among the GitHub repository topics, so the repository does not show up in github.com/topics/qiskit"
+importance = "NICE-TO-HAVE"

@@ -1,0 +1,68 @@
+name = "MQT Predictor"
+url = "https://github.com/munich-quantum-toolkit/predictor"
+submission_number = 825
+description = "Automatically select a suitable quantum device for a circuit and get an optimized compiler for the selected device."
+license = "MIT"
+contact_info = "quantum.cda@xcit.tum.de"
+affiliations = "Technical University of Munich (TUM), Germany"
+labels = ["circuit optimization", "research", "AI/LLM"]
+interfaces = ["Python"]
+category = "Transpiler plugin"
+reference_paper = "https://arxiv.org/pdf/2310.06889"
+documentation = "https://mqt.readthedocs.io/projects/predictor/"
+packages = ["https://pypi.org/project/mqt.predictor/"]
+uuid = "9d5e2ef2-cac6-479e-a2f9-8014d54403e4"
+maturity = "experimental"
+
+[github]
+url = "https://github.com/munich-quantum-toolkit/predictor"
+owner = "munich-quantum-toolkit"
+repo = "predictor"
+stars = 92
+homepage = "https://mqt.readthedocs.io/projects/predictor"
+license = "MIT"
+description = "MQT Predictor - A Tool for Automatic Device Selection with Device-Specific Circuit Compilation for Quantum Computing"
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2022-03-08
+last_commit = 2026-12-14
+last_activity = 2026-12-14
+topics = [
+  "mqt",
+  "qiskit",
+  "quantum-compilation",
+  "reinforcement-learning",
+  "supervised-machine-learning",
+  "tum",
+]
+
+[badge]
+url = "https://qisk.it/e-9d5e2ef2"
+style = "flat"
+
+[[pypi]]
+package_name = "mqt-predictor"
+version = "2.4.0"
+last_release_date = 2026-07-13
+license = "MIT"
+description = "MQT Predictor - A MQT Tool for Automatic Device Selection with Device-Specific Circuit Compilation for Quantum Computing"
+url = "https://pypi.org/project/mqt.predictor/"
+development_status = "4 - Beta"
+status = "active"
+maintainers = ["https://pypi.org/org/munich-quantum-toolkit/"]
+requires_qiskit = ">=1.3.3"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 157
+last_180_days_downloads = 885
+
+[[checks.Q03]]
+xfailed = "Issue asking for the cap submitted https://github.com/munich-quantum-toolkit/predictor/issues/832, waiting for a release with the fix"
+xfailed_until = 2027-03-31
+since = 2026-07-14
+details = "The qiskit requirement in the mqt-predictor release on PyPI allows a not-yet-released major version of Qiskit"
+discussion = "https://github.com/munich-quantum-toolkit/predictor/issues/832"
+subtest = "pypi:mqt-predictor"
+importance = "RECOMMENDATION"

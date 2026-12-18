@@ -1,0 +1,54 @@
+name = "Qiskit ZX Verified"
+url = "https://github.com/RexRowan/Qiskit-ZX-Verified"
+submission_number = 1297
+description = "Clifford phase-gate fusion for Qiskit with the core ZX spider-fusion rule formally verified in Lean 4."
+contact_info = "titaniumdavinci@gmail.com"
+labels = ["quantum information", "research"]
+interfaces = ["Python"]
+category = "Tooling"
+packages = []
+uuid = "91f8bc77-c601-4538-b5ec-5149828f7b9c"
+maturity = "experimental"
+status = "Under revision"
+
+[github]
+url = "https://github.com/RexRowan/Qiskit-ZX-Verified"
+owner = "RexRowan"
+repo = "Qiskit-ZX-Verified"
+stars = 0
+license = "Apache-2.0"
+description = "Clifford phase-gate fusion for Qiskit with the core ZX spider-fusion rule formally verified in Lean 4."
+created_at = 2026-08-12
+last_commit = 2026-08-14
+last_activity = 2026-08-14
+topics = ["quantum-computing", "zx"]
+
+[badge]
+url = "https://qisk.it/e-91f8bc77"
+style = "flat"
+
+[[python]]
+package_name = "qiskit-zx-verified"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "A Clifford phase-gate fusion pass for Qiskit, with the core rewrite rule formally verified in Lean 4."
+requires_python = ">=3.9"
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []
+
+[[checks.G12]]
+since = 2026-11-14
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
+
+[[checks.G14]]
+xfailed = "membership predates the checkup"
+since = 2026-11-01
+details = "`qiskit` is not among the GitHub repository topics, so the repository does not show up in github.com/topics/qiskit"
+importance = "NICE-TO-HAVE"

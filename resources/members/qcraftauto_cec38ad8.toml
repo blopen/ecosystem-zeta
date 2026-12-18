@@ -1,0 +1,62 @@
+name = "QCRAFT AutoScheduler"
+url = "https://github.com/Qcraft-UEx/QCRAFT-AutoScheduler"
+submission_number = 842
+description = "Optimize quantum circuit execution on IBM Quantum by reducing costs and wait times via task composition and qubit maximization."
+license = "MIT"
+contact_info = "jgaralo@unex.es"
+affiliations = "University of Extremadura, Spain"
+labels = ["research", "circuit optimization", "cloud service"]
+interfaces = ["Python"]
+category = "Tooling"
+reference_paper = "https://www.worldscientific.com/doi/10.1142/S0218194024410018"
+packages = ["https://pypi.org/project/autoscheduler/"]
+uuid = "cec38ad8-9737-49e7-a177-3a6850784b6e"
+maturity = "experimental"
+status = "Under revision"
+
+[github]
+url = "https://github.com/Qcraft-UEx/QCRAFT-AutoScheduler"
+owner = "Qcraft-UEx"
+repo = "QCRAFT-AutoScheduler"
+stars = 19
+license = "Other"
+description = "QCRAFT AutoScheduler: a library that allows users to automatically schedule the execution of their own quantum circuits, improving ..."
+estimated_contributors = 2
+total_dependent_repositories = 3
+total_dependent_packages = 0
+created_at = 2024-06-27
+last_commit = 2025-10-28
+last_activity = 2026-12-09
+
+[badge]
+url = "https://qisk.it/e-cec38ad8"
+style = "flat"
+
+[[pypi]]
+package_name = "autoscheduler"
+version = "1.2.1"
+last_release_date = 2025-06-12
+license = "MIT"
+description = "A library for quantum circuit composition"
+url = "https://pypi.org/project/autoscheduler/"
+development_status = "4 - Beta"
+status = "active"
+maintainers = ["https://pypi.org/user/jorgecs/"]
+requires_qiskit = "<3.0.0,>=1.1.0"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 120
+last_180_days_downloads = 454
+
+[[checks.G07]]
+since = 2026-12-03
+details = "Last commit was more than 12 months ago. This might be a sign of a project that is not actively maintained. Maybe `member.maturity` should be set as `as-is`"
+importance = "STRONG-RECOMMENDATION"
+
+[[checks.G09]]
+since = 2026-07-06
+details = "member.github.license not detected"
+discussion = "https://github.com/Qcraft-UEx/QCRAFT-AutoScheduler/issues/3"
+importance = "RECOMMENDATION"

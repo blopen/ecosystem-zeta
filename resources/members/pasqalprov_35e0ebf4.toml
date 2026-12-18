@@ -1,0 +1,43 @@
+name = "qiskit-pasqal-provider"
+url = "https://github.com/qiskit-community/qiskit-pasqal-provider"
+description = "Qiskit provider to build and run analog programs on Pasqal's neutral atom QPUs."
+labels = ["provider", "cloud service"]
+interfaces = ["Python"]
+category = "Compute provider"
+packages = ["https://pypi.org/project/qiskit-pasqal-provider/"]
+uuid = "35e0ebf4-48c9-4611-9286-84d6ad5571e3"
+maturity = "experimental"
+
+[github]
+url = "https://github.com/qiskit-community/qiskit-pasqal-provider"
+owner = "qiskit-community"
+repo = "qiskit-pasqal-provider"
+stars = 11
+homepage = "https://qiskit-community.github.io/qiskit-pasqal-provider/"
+license = "Apache-2.0"
+description = "Necessary abstractions to program Pasqal's analog neutral atom QPUs from Qiskit."
+created_at = 2024-11-26
+last_commit = 2026-11-30
+last_activity = 2026-11-30
+topics = ["neutral-atoms", "pasqal", "qiskit"]
+
+[badge]
+url = "https://qisk.it/e-35e0ebf4"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-pasqal-provider"
+version = "0.5.0"
+last_release_date = 2026-09-30
+license = "Apache-2.0"
+description = "Qiskit provider for Pasqal's analog neutral atom QPUs"
+url = "https://pypi.org/project/qiskit-pasqal-provider/"
+status = "active"
+maintainers = ["https://pypi.org/user/awennersteen/"]
+requires_qiskit = "<3,>=1.0"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 511
+last_180_days_downloads = 3283

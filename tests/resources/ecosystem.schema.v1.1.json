@@ -1,0 +1,598 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer"
+        },
+        "deprecated fields": {
+          "type": "object",
+          "properties": {
+            "members.created_at": {
+              "type": "string"
+            },
+            "members.updated_at": {
+              "type": "string"
+            },
+            "members.contact_info": {
+              "type": "string"
+            },
+            "members.affiliations": {
+              "type": "string"
+            },
+            "members.group": {
+              "type": "string"
+            },
+            "members.stars": {
+              "type": "string"
+            },
+            "members.url": {
+              "type": "string"
+            },
+            "members.website": {
+              "type": "string"
+            },
+            "reference_paper": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "members.created_at",
+            "members.updated_at",
+            "members.contact_info",
+            "members.affiliations",
+            "members.group",
+            "members.stars",
+            "members.url",
+            "members.website",
+            "reference_paper"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "deprecated fields"
+      ]
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "contact_info": {
+            "type": "string"
+          },
+          "affiliations": {
+            "type": "string"
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "group": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "stars": {
+            "type": "integer"
+          },
+          "documentation": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "reference_paper": {
+            "type": "string"
+          },
+          "ibm_maintained": {
+            "type": "boolean"
+          },
+          "badge": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "style"
+            ]
+          },
+          "websites": {
+            "type": "object",
+            "properties": {
+              "home": {
+                "type": "string"
+              },
+              "documentation": {
+                "type": "string"
+              },
+              "reference_paper": {
+                "type": "string"
+              }
+            }
+          },
+          "github": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "repo": {
+                "type": "string"
+              },
+              "stars": {
+                "type": "integer"
+              },
+              "last_commit": {
+                "type": "string"
+              },
+              "last_activity": {
+                "type": "string"
+              },
+              "archived": {
+                "type": "boolean"
+              },
+              "estimated_contributors": {
+                "type": "integer"
+              },
+              "total_dependent_packages": {
+                "type": "integer"
+              },
+              "total_dependent_repositories": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "url",
+              "last_commit"
+            ]
+          },
+          "python_packages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "package_name": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "compatible_with_qiskit_v1": {
+                  "type": "boolean"
+                },
+                "compatible_with_qiskit_v2": {
+                  "type": "boolean"
+                },
+                "last_month_downloads": {
+                  "type": "integer"
+                },
+                "highest_supported_qiskit_version": {
+                  "type": "string"
+                },
+                "highest_supported_qiskit_release_date": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "package_name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "uuid",
+          "name",
+          "url",
+          "description",
+          "licence",
+          "group",
+          "category",
+          "badge"
+        ]
+      }
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "Types": {
+          "type": "array",
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            }
+          ]
+        },
+        "Subjects": {
+          "type": "array",
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "description"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "Types",
+        "Subjects"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "members",
+    "labels"
+  ]
+}

@@ -1,27 +1,68 @@
+# This code is part of Qiskit.
+#
+# (C) Copyright IBM 2026.
+#
+# This code is licensed under the Apache License, Version 2.0. You may
+# obtain a copy of this license in the LICENSE.txt file in the root directory
+# of this source tree or at https://www.apache.org/licenses/LICENSE-2.0.
+#
+# Any modifications or derivative works of this code must retain this
+# copyright notice, and modified files need to carry a notice indicating
+# that they have been altered from the originals.
+
 """Tests for cli."""
 
 import io
 import os
 import shutil
 import tempfile
-from unittest import TestCase
+from datetime import date, timedelta
+from unittest import TestCase, mock
 from contextlib import redirect_stdout
 from pathlib import Path
 
+from dateutil.relativedelta import relativedelta
+
+from ecosystem.badge import BadgeData
+from ecosystem.check import CheckData, ChecksToml
 from ecosystem.cli import CliCI, CliMembers
-from ecosystem.daos import DAO
-from ecosystem.models.repository import Repository
+from ecosystem.dao import DAO
+from ecosystem.error_handling import EcosystemError
+from ecosystem.github import GitHubData
+from ecosystem.julia import JuliaData
+from ecosystem.member import Member
+from ecosystem.pypi import PyPIData
+from ecosystem.python import PythonData
+from ecosystem.requirements import RequirementsData
+from tests.common import record
 
 
-def get_community_repo() -> Repository:
+def get_community_repo() -> Member:
     """Return main mock repo."""
-    return Repository(
-        name="mock-qiskit-terra",
-        url="https://github.com/MockQiskit/mock-qiskit-wsdt.terra",
-        description="Mock description for repo. wsdt",
-        licence="Apache 2.0",
-        labels=["mock", "tests", "wsdt"],
+    return Member(
+        name="mock-qiskit",
+        url="https://github.com/MockQiskit/mock-qiskit",
+        description="Mock description for repo",
+        license="Apache 2.0",
+        labels=["mock", "tests"],
+        badge="https://qisk.it/e",
+        maturity="production-ready",
     )
+
+
+def mocked_get_request(*_args, **_kwargs):
+    """For mocking a 200 response to a http request"""
+    return type(
+        "MockResponse",
+        (object,),
+        {
+            "status_code": 200,
+            "elapsed": 100,
+            "ok": True,
+            "created_at": None,
+            "text": "<title>Qiskit Ecosystem:</title>",
+        },
+    )()
 
 
 class TestCli(TestCase):
@@ -33,76 +74,174 @@ class TestCli(TestCase):
         with open(self.path / "labels.json", "w") as file:
             file.write("{}")
         self.current_dir = os.path.dirname(os.path.abspath(__file__))
-        with open(
-            "{}/resources/issue.md".format(self.current_dir), "r"
-        ) as issue_body_file:
+        with open(f"{self.current_dir}/resources/issue.md", "r") as issue_body_file:
             self.issue_body = issue_body_file.read()
-        with open(
-            "{}/resources/issue_2.md".format(self.current_dir), "r"
-        ) as issue_body_file:
+        with open(f"{self.current_dir}/resources/issue_2.md", "r") as issue_body_file:
             self.issue_body_2 = issue_body_file.read()
+        with open(
+            f"{self.current_dir}/resources/issue_skip.md", "r"
+        ) as issue_body_file:
+            self.issue_body_skip = issue_body_file.read()
+        with open(
+            f"{self.current_dir}/resources/issue_extra.md", "r"
+        ) as issue_body_file:
+            self.issue_body_extra = issue_body_file.read()
 
     def tearDown(self) -> None:
         shutil.rmtree(self.path)
 
     def test_add_member_from_issue(self):
-        """Tests issue parsing function.
+        """Tests /resources/issue.md parsing function.
         Function: Cli
                 -> parser_issue
-        Args:
-            issue_body
         """
 
-        # Issue 1
+        # /resources/issue.md
         captured_output = io.StringIO()
         with redirect_stdout(captured_output):
             CliCI.add_member_from_issue(self.issue_body, resources_dir=self.path)
 
         output_value = captured_output.getvalue().split("\n")
-        self.assertEqual(output_value[0], "SUBMISSION_NAME=My awesome project")
+        self.assertEqual("SUBMISSION_NAME=Qiskit Banana Compiler", output_value[0])
 
         retrieved_repos = DAO(self.path).get_all()
         expected = {
-            "name": "My awesome project",
-            "url": "http://github.com/awesome/awesome",
-            "description": "An awesome repo for awesome project multiple paragraphs",
-            "contact_info": "toto@gege.com",
-            "alternatives": "tititata",
-            "ibm_maintained": True,
-            "licence": "Apache License 2.0",
-            "labels": ["tool", "tutorial", "paper implementation"],
-            "website": "https://qiskit.org/ecosystem/",
+            "name": "Qiskit Banana Compiler",
+            "url": "https://github.com/somebody/banana-compiler",
+            "description": "Compile bananas into Qiskit quantum circuits. "
+            "Supports all modern devices, including Musa × paradisiaca.",
+            "contact_info": "author@banana-compiler.org",
+            "labels": ["error mitigation", "quantum information", "optimization"],
+            "interfaces": ["Python"],
+            "website": "https://banana-compiler.org",
+            "documentation": "https://banana-compiler.org/documentation",
+            "reference_paper": "https://arxiv.org/abs/5555.22222",
+            "category": "circuit manipulation",
+            "maturity": "production-ready",
+            "packages": [
+                "https://pypi.org/project/banana-compiler",
+                "https://pypi.org/project/banana-compiler-hpc",
+                "https://crates.io/crates/rusty-banana-compiler",
+                "https://marketplace.visualstudio.com/items?itemName=banana-code-assistance",
+            ],
         }
         self.assertEqual(len(retrieved_repos), 1)
         retrieved = list(retrieved_repos)[0].to_dict()
         self.assertIsInstance(retrieved.pop("uuid"), str)
-        self.assertEqual(retrieved, expected)
+        self.assertDictEqual(expected, retrieved)
 
-        # Issue 2
+    def test_add_member_from_issue_2(self):
+        """Tests /resources/issue_2.md parsing function.
+        Function: Cli
+                -> parser_issue
+        """
+
+        # /resources/issue_2.md
         captured_output = io.StringIO()
         with redirect_stdout(captured_output):
             CliCI.add_member_from_issue(self.issue_body_2, resources_dir=self.path)
 
         output_value = captured_output.getvalue().split("\n")
-        self.assertEqual(output_value[0], "SUBMISSION_NAME=My awesome project")
+        self.assertEqual("SUBMISSION_NAME=Qiskit Banana Compiler", output_value[0])
 
         retrieved_repos = DAO(self.path).get_all()
         expected = {
-            "name": "My awesome project",
-            "url": "http://github.com/awesome/awesome",
-            "description": "An awesome repo for awesome project",
-            "contact_info": "toto@gege.com",
-            "licence": "Apache License 2.0",
-            "affiliations": "Awesome Inc.",
-            "ibm_maintained": False,
+            "name": "Qiskit Banana Compiler",
+            "url": "https://github.com/somebody/banana-compiler",
+            "description": "Compile bananas into Qiskit quantum circuits. "
+            "Supports all modern devices, including Musa × paradisiaca.",
             "labels": [],
+            "interfaces": ["Other"],
+            "category": "circuit manipulation",
+            "maturity": "production-ready",
+            "packages": [],
         }
         self.assertEqual(len(retrieved_repos), 1)
         retrieved = list(retrieved_repos)[0].to_dict()
         self.assertIsInstance(retrieved.pop("uuid"), str)
-        self.assertEqual(retrieved, expected)
+        self.assertDictEqual(expected, retrieved)
 
-    def test_update_badges(self):
+    def test_add_member_from_issue_skip(self):
+        """Tests /resources/issue_skip.md parsing function.
+        An issue with skip checks
+        """
+
+        # /resources/issue_skip.md
+        captured_output = io.StringIO()
+        with redirect_stdout(captured_output):
+            CliCI.add_member_from_issue(self.issue_body_skip, resources_dir=self.path)
+
+        output_value = captured_output.getvalue().split("\n")
+        self.assertEqual("SUBMISSION_NAME=Qiskit Banana Compiler", output_value[0])
+
+        retrieved_repos = DAO(self.path).get_all()
+        expected = {
+            "name": "Qiskit Banana Compiler",
+            "url": "https://github.com/somebody/banana-compiler",
+            "description": "Compile bananas into Qiskit quantum circuits. "
+            "Supports all modern devices, including Musa × paradisiaca.",
+            "labels": [],
+            "interfaces": ["Python"],
+            "category": "SDK",
+            "maturity": "production-ready",
+            "packages": [],
+            "checks": {
+                "010": [
+                    {
+                        "importance": CheckData("010").importance,
+                        "xfailed": 'This project is allow to have "test" in its name',
+                        "xfailed_until": date.today()
+                        + relativedelta(months=Member.DEFAULT_XFAILED_PERIOD_IN_MONTHS),
+                    }
+                ],
+                "COC": [
+                    {
+                        "importance": CheckData("COC").importance,
+                        "xfailed": "This project does not need to agree the CoC",
+                        "xfailed_until": date.today()
+                        + relativedelta(months=Member.DEFAULT_XFAILED_PERIOD_IN_MONTHS),
+                    }
+                ],
+            },
+        }
+        self.assertEqual(len(retrieved_repos), 1)
+        retrieved = list(retrieved_repos)[0].to_dict()
+        self.assertIsInstance(retrieved.pop("uuid"), str)
+        self.assertDictEqual(expected, retrieved)
+
+    def test_add_member_from_issue_extra(self):
+        """Tests /resources/issue_extra.md parsing function.
+        An issue with extra sections that can be ignored
+        (like in https://github.com/Qiskit/ecosystem/issues/1123)
+        """
+
+        # /resources/issue_extra.md
+        captured_output = io.StringIO()
+        with redirect_stdout(captured_output):
+            CliCI.add_member_from_issue(self.issue_body_extra, resources_dir=self.path)
+
+        output_value = captured_output.getvalue().split("\n")
+        self.assertEqual("SUBMISSION_NAME=Qiskit Banana Compiler", output_value[0])
+
+        retrieved_repos = DAO(self.path).get_all()
+        expected = {
+            "name": "Qiskit Banana Compiler",
+            "url": "https://github.com/somebody/banana-compiler",
+            "description": "Compile bananas into Qiskit quantum circuits. "
+            "Supports all modern devices, including Musa × paradisiaca.",
+            "labels": [],
+            "interfaces": ["Python"],
+            "category": "SDK",
+            "maturity": "production-ready",
+            "packages": [],
+        }
+        self.assertEqual(len(retrieved_repos), 1)
+        retrieved = list(retrieved_repos)[0].to_dict()
+        self.assertIsInstance(retrieved.pop("uuid"), str)
+        self.assertDictEqual(expected, retrieved)
+
+    @mock.patch("requests.get", new=mocked_get_request)
+    def test_create_badge_endpoints(self):
         """Tests creating badges."""
         commu_success = get_community_repo()
         dao = DAO(self.path)
@@ -112,21 +251,689 @@ class TestCli(TestCase):
 
         cli_members = CliMembers(root_path=os.path.join(self.current_dir, ".."))
         cli_members.resources_dir = self.path
+        cli_members.current_dir = self.path
         cli_members.dao = dao
 
-        # create badges
-        cli_members.update_badges()
+        # create badge endpoints
+        cli_members.create_badge_endpoints()
 
-        badges_folder_path = "{}/badges".format(cli_members.current_dir)
+        # gets a short url and updates the list in qisk.it/ecosystem-badges
+        cli_members.update_badge_list()
+
+        badges_folder_path = f"{cli_members.current_dir}/badges"
         self.assertTrue(
-            os.path.isfile(f"{badges_folder_path}/{commu_success.name}.svg")
+            os.path.isfile(f"{badges_folder_path}/{commu_success.short_uuid}")
         )
 
         # check version status
         with open(
-            f"{badges_folder_path}/{commu_success.name}.svg", "r"
-        ) as svg_blueviolet:
-            svg_success = svg_blueviolet.read()
-        self.assertTrue('fill="blueviolet"' in svg_success)
+            f"{badges_folder_path}/{commu_success.short_uuid}", "r"
+        ) as json_blueviolet:
+            json_success = json_blueviolet.read()
+        self.assertTrue('"color": "6929C4"' in json_success)
 
-        os.remove(f"{badges_folder_path}/{commu_success.name}.svg")
+        os.remove(f"{badges_folder_path}/{commu_success.short_uuid}")
+
+
+class UpdateStatusTestCase(TestCase):
+    """Shared setup for the CliMembers.update_status tests"""
+
+    def setUp(self) -> None:
+        self.path = Path(tempfile.mkdtemp())
+        (self.path / "members").mkdir(parents=True, exist_ok=True)
+        self.current_dir = os.path.dirname(os.path.abspath(__file__))
+        self.cli_members = CliMembers(root_path=os.path.join(self.current_dir, ".."))
+        self.cli_members.resources_dir = self.path
+        self.cli_members.current_dir = self.path
+        self.cli_members.dao = DAO(self.path)
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.path)
+
+    def add_member(
+        self,
+        months_old=None,
+        no_activity_for_the_last_n_months=None,
+        maturity="production-ready",
+        **kwargs,
+    ) -> Member:
+        """Writes a member in the temporary DAO. If months_old is given,
+        the GitHub repository was created that many months ago."""
+        member = Member(
+            name="mock-qiskit",
+            url="https://github.com/MockQiskit/mock-qiskit",
+            description="Mock description for repo",
+            license="Apache 2.0",
+            maturity=maturity,
+            **kwargs,
+        )
+        created_at = None
+        last_activity = None
+        if months_old is not None:
+            created_at = date.today() - relativedelta(months=months_old)
+        if no_activity_for_the_last_n_months is not None:
+            last_activity = date.today() - relativedelta(
+                months=no_activity_for_the_last_n_months
+            )
+
+        member.github = GitHubData(
+            owner="MockQiskit",
+            repo="mock-qiskit",
+            created_at=created_at,
+            last_activity=last_activity,
+        )
+        self.cli_members.dao.write(member)
+        return member
+
+    def status_after_update(self, exclude=None, **kwargs):
+        """Adds a member, runs update_status, and returns the resulting status"""
+        member = self.add_member(**kwargs)
+        self.cli_members.update_status(exclude=exclude)
+        return self.cli_members.dao[member.name_id].status
+
+    # the two statuses that are not derived here, so every caller that updates every
+    # member excludes them. See `CliMembers.update_status`
+    GOVERNED_ELSEWHERE = ("qiskit-project", "alumni")
+
+
+class TestUpdateStatus(UpdateStatusTestCase):
+    """Tests for CliMembers.update_status"""
+
+    def test_very_early_project(self):
+        """A repository younger than 3 months is a "Very Early Project" """
+        self.assertEqual(self.status_after_update(months_old=2), "Very Early Project")
+
+    def test_early_project(self):
+        """A repository between 3 and 12 months old is an "Early Project" """
+        self.assertEqual(
+            self.status_after_update(
+                months_old=10, no_activity_for_the_last_n_months=0
+            ),
+            "Early Project",
+        )
+
+    def test_quiet_project_does_not_graduate_to_early(self):
+        """Six months without activity holds a young project at "Very Early Project" """
+        self.assertEqual(
+            self.status_after_update(
+                months_old=10, no_activity_for_the_last_n_months=6
+            ),
+            "Very Early Project",
+        )
+
+    def test_recent_activity_graduates_to_early(self):
+        """Just inside the six-month window the age is what decides again"""
+        self.assertEqual(
+            self.status_after_update(
+                months_old=10, no_activity_for_the_last_n_months=5
+            ),
+            "Early Project",
+        )
+
+    def test_activity_does_not_hold_back_a_repository_younger_than_3_months(self):
+        """Under 3 months there is no earlier status to be held at"""
+        self.assertEqual(
+            self.status_after_update(months_old=2, no_activity_for_the_last_n_months=9),
+            "Very Early Project",
+        )
+
+    def test_a_quiet_old_project_has_no_age_status(self):
+        """The gate holds the young statuses back, it does not hand one out"""
+        self.assertIsNone(
+            self.status_after_update(months_old=20, no_activity_for_the_last_n_months=9)
+        )
+
+    def test_without_activity_data_a_young_project_stays_very_early(self):
+        """With neither last_activity nor last_commit a project cannot show it has
+        graduated, so it keeps the earlier status"""
+        self.assertEqual(self.status_after_update(months_old=10), "Very Early Project")
+
+    def test_three_months_old_is_early_project(self):
+        """The "Very Early Project" status ends at 3 months"""
+        self.assertEqual(
+            self.status_after_update(months_old=3, no_activity_for_the_last_n_months=0),
+            "Early Project",
+        )
+
+    def test_old_project_has_no_age_status(self):
+        """A repository older than 12 months is a regular member (status None)"""
+        self.assertIsNone(self.status_after_update(months_old=12))
+
+    def test_no_created_at(self):
+        """Without member.github.created_at there is no age-derived status"""
+        self.assertIsNone(self.status_after_update())
+
+    def test_age_status_is_recomputed(self):
+        """An outdated age-derived status is removed"""
+        self.assertIsNone(
+            self.status_after_update(months_old=30, status="Very Early Project")
+        )
+
+    def test_unmaintained(self):
+        """An `as-is` project is "Unmaintained" """
+        self.assertEqual(self.status_after_update(maturity="as-is"), "Unmaintained")
+
+    def test_deprecated_is_unmaintained(self):
+        """A `deprecated` project is "Unmaintained" too"""
+        self.assertEqual(
+            self.status_after_update(maturity="deprecated"), "Unmaintained"
+        )
+
+    def test_unmaintained_takes_precedence_over_age(self):
+        """`as-is` is a stronger signal than the age of the repository"""
+        self.assertEqual(
+            self.status_after_update(months_old=2, maturity="as-is"), "Unmaintained"
+        )
+
+    def test_unmaintained_is_recomputed(self):
+        """An outdated "Unmaintained" status is removed"""
+        self.assertIsNone(self.status_after_update(status="Unmaintained"))
+
+    def test_qiskit_project_is_not_updated(self):
+        """ "Qiskit Project" is governed differently, so it is not age-derived"""
+        self.assertEqual(
+            self.status_after_update(
+                months_old=2, status="Qiskit Project", exclude=self.GOVERNED_ELSEWHERE
+            ),
+            "Qiskit Project",
+        )
+
+    def test_alumni_is_not_updated(self):
+        """Alumni projects stay alumni, no matter how young they are"""
+        self.assertEqual(
+            self.status_after_update(
+                months_old=2, status="Alumni", exclude=self.GOVERNED_ELSEWHERE
+            ),
+            "Alumni",
+        )
+
+    def test_early_projects_share_one_table(self):
+        """Both early statuses are listed in a single docs/assets/early-projects.md table"""
+        self.add_member(months_old=2, no_activity_for_the_last_n_months=0)
+        self.add_member(months_old=10, no_activity_for_the_last_n_months=0)
+        self.add_member(months_old=30, no_activity_for_the_last_n_months=0)
+        self.cli_members.update_status()
+
+        # pylint: disable=protected-access
+        projects = self.cli_members._all_projects_classifications("status")["status"]
+        self.cli_members.update_assets_status(projects)
+
+        table = (self.path / "docs" / "assets" / "early-projects.md").read_text()
+        self.assertIn("There are 2 projects with these statuses", table)
+        self.assertIn("| Project | Status | Repository created | Age (months) |", table)
+        # youngest project first
+        statuses = [
+            line.split("|")[2].strip()
+            for line in table.splitlines()
+            if line.strip().startswith("| [")
+        ]
+        self.assertEqual(statuses, ["Very Early Project", "Early Project"])
+        self.assertFalse((self.path / "docs" / "assets" / "early-project.md").exists())
+
+
+class TestUpdateStatusXfails(UpdateStatusTestCase):
+    """An explained check up (check.xfailed) does not affect the status of a project,
+    unless the explanation expired (check.xfailed_until)"""
+
+    def member_with_xfail(self, **xfail_kwargs):
+        """A member failing check up 001 since yesterday, with an explanation for it"""
+        member = self.add_member()
+        member.checks = {
+            "001": [
+                CheckData(
+                    "001",
+                    since=date.today() - timedelta(days=1),
+                    xfailed="the license is fine",
+                    **xfail_kwargs,
+                )
+            ]
+        }
+        self.cli_members.dao.write(member)
+        return member
+
+    def test_valid_xfail_does_not_affect_the_status(self):
+        """An explained check up, still within its expiration date, is ignored"""
+        member = self.member_with_xfail(xfailed_until=date.today() + timedelta(days=30))
+        self.cli_members.update_status()
+        self.assertIsNone(self.cli_members.dao[member.name_id].status)
+
+    def test_xfail_expiring_today_does_not_affect_the_status(self):
+        """The explanation is valid during the whole xfailed_until day"""
+        member = self.member_with_xfail(xfailed_until=date.today())
+        self.cli_members.update_status()
+        self.assertIsNone(self.cli_members.dao[member.name_id].status)
+
+    def test_xfail_without_expiration_does_not_affect_the_status(self):
+        """An explanation without an expiration date is ignored forever"""
+        member = self.member_with_xfail()
+        self.cli_members.update_status()
+        self.assertIsNone(self.cli_members.dao[member.name_id].status)
+
+    def test_expired_xfail_affects_the_status(self):
+        """Once the explanation expired, the check up counts for the status again"""
+        member = self.member_with_xfail(xfailed_until=date.today() - timedelta(days=1))
+        self.cli_members.update_status()
+        self.assertEqual(self.cli_members.dao[member.name_id].status, "Alumni")
+
+
+class TestUpdateStatusCheckups(UpdateStatusTestCase):
+    """A failing check up, and how much of its cure period is left,
+    decides between "Under revision" and "Alumni"."""
+
+    def test_expired_cure_period_is_alumni(self):
+        """An expired cure period moves the project to "Alumni" """
+        member = self.add_member()
+        member.checks = {
+            "001": [CheckData("001", since=date.today() - timedelta(days=1))]
+        }
+        self.cli_members.dao.write(member)
+        self.cli_members.update_status()
+        self.assertEqual(self.cli_members.dao[member.name_id].status, "Alumni")
+
+    def test_under_revision_takes_precedence(self):
+        """A pending check up is more important than the age of the repository"""
+        member = self.add_member(months_old=2)
+        member.checks = {"001": [CheckData("001", since=date.today())]}
+        self.cli_members.dao.write(member)
+        self.cli_members.update_status()
+        self.assertEqual(
+            self.cli_members.dao[member.name_id].status,
+            "Under revision",
+        )
+
+
+class TestUpdateStatusInfiniteCurePeriod(UpdateStatusTestCase):
+    """A check up with a negative cure_period_in_days ([PQ1] takes the -1 of its LEGACY
+    importance) keeps the project "Under revision" forever, but never retires it."""
+
+    def status_with_pq1_failing_since(self, days_ago):
+        """Adds a member failing [PQ1] since `days_ago` days ago and updates its status"""
+        member = self.add_member()
+        member.checks = {
+            "PQ1": [CheckData("PQ1", since=date.today() - timedelta(days=days_ago))]
+        }
+        self.cli_members.dao.write(member)
+        self.cli_members.update_status()
+        return self.cli_members.dao[member.name_id].status
+
+    def test_fresh_failure_is_under_revision(self):
+        """The check up is pending, like any other"""
+        self.assertEqual(self.status_with_pq1_failing_since(1), "Under revision")
+
+    def test_old_failure_is_still_not_alumni(self):
+        """No matter how long it has been failing, the cure period never expires"""
+        self.assertEqual(self.status_with_pq1_failing_since(10_000), "Under revision")
+
+    def test_the_importance_can_still_be_excluded(self):
+        """An infinite cure period does not override the exclusion by importance"""
+        member = self.add_member()
+        member.checks = {
+            "PQ1": [CheckData("PQ1", since=date.today() - timedelta(days=10_000))]
+        }
+        self.cli_members.dao.write(member)
+        self.cli_members.update_status(exclude="legacy")
+        self.assertIsNone(self.cli_members.dao[member.name_id].status)
+
+
+class TestUpdateStatusExclusions(UpdateStatusTestCase):
+    """`exclude` names check up importances, check up categories and membership statuses.
+    See `CliMembers.update_status`"""
+
+    # [G07] is a STRONG-RECOMMENDATION in the ACTIVITY category
+    # [Q03] is a RECOMMENDATION in the BEST-PRACTICE category
+    def member_failing(self, checkup_id):
+        """A member failing `checkup_id` since yesterday"""
+        member = self.add_member()
+        member.checks = {
+            checkup_id: [CheckData(checkup_id, since=date.today() - timedelta(days=1))]
+        }
+        self.cli_members.dao.write(member)
+        return member
+
+    def status_with(self, checkup_id, exclude):
+        """The status of a member failing `checkup_id`, after excluding `exclude`"""
+        member = self.member_failing(checkup_id)
+        self.cli_members.update_status(exclude=exclude)
+        return self.cli_members.dao[member.name_id].status
+
+    def test_a_pending_checkup_is_under_revision(self):
+        """The baseline: nothing excluded"""
+        self.assertEqual(self.status_with("G07", exclude=None), "Under revision")
+
+    def test_exclude_by_importance(self):
+        """The importance of the check up"""
+        self.assertIsNone(self.status_with("G07", "strong-recommendation"))
+        self.assertEqual(self.status_with("G07", "recommendation"), "Under revision")
+
+    def test_exclude_by_category(self):
+        """The category of the check up"""
+        self.assertIsNone(self.status_with("G07", "activity"))
+        self.assertEqual(self.status_with("G07", "oss"), "Under revision")
+
+    def status_of_excluded(self, status, exclude):
+        """The status of a project already in `status` and failing [G07], after `exclude`"""
+        member = self.member_failing("G07")
+        self.cli_members.dao.update(member.name_id, status=status)
+        self.cli_members.update_status(exclude=exclude)
+        return self.cli_members.dao[member.name_id].status
+
+    def test_exclude_by_status(self):
+        """A membership status leaves the projects that are already in it alone"""
+        self.assertEqual(
+            self.status_of_excluded("Qiskit Project", "qiskit-project"),
+            "Qiskit Project",
+        )
+        self.assertEqual(self.status_of_excluded("Alumni", "alumni"), "Alumni")
+
+    def test_a_status_that_is_not_excluded_is_not_protected(self):
+        """This is why every caller that updates every member excludes these two: without
+        it, a pending check up drags them into "Under revision" like any other project
+        """
+        self.assertEqual(
+            self.status_of_excluded("Qiskit Project", None), "Under revision"
+        )
+        self.assertEqual(self.status_of_excluded("Alumni", None), "Under revision")
+
+    def test_several_values_at_once(self):
+        """What Fire hands over for `-e "a, b, c"`"""
+        self.assertIsNone(
+            self.status_with("Q03", ("activity", "best-practice", "alumni"))
+        )
+
+    def test_the_values_are_slugified(self):
+        """`-e "Best Practice"`, `-e best_practice` and `-e BEST-PRACTICE` are the same"""
+        for spelling in ["Best Practice", "best_practice", "BEST-PRACTICE"]:
+            with self.subTest(exclude=spelling):
+                self.assertIsNone(self.status_with("Q03", spelling))
+
+    def test_an_unknown_value_excludes_nothing(self):
+        """A value that names no importance, category or status is simply not a match"""
+        self.assertEqual(self.status_with("G07", "not-a-thing"), "Under revision")
+
+
+class TestUpdateCheckupsExclusions(UpdateStatusTestCase):
+    """`exclude` leaves the projects already in one of those statuses alone.
+    See `CliMembers.update_checkups`"""
+
+    def checks_after_update(self, status, exclude):
+        """The check ups of a project in `status` after running [014] on it.
+
+        The member description is too long, so [014] is recorded unless the project is
+        left out of the run."""
+        member = self.add_member()
+        member.description = "banana " * 30
+        member.status = status
+        self.cli_members.dao.write(member)
+        with redirect_stdout(io.StringIO()):
+            self.cli_members.update_checkups(
+                checker="checkup_description.py::checkup_014",
+                exclude=exclude,
+            )
+        return set(self.cli_members.dao[member.name_id].checks)
+
+    def test_the_checkups_run_by_default(self):
+        """The baseline: nothing excluded"""
+        self.assertEqual(self.checks_after_update("Alumni", exclude=None), {"014"})
+
+    def test_an_excluded_status_is_left_alone(self):
+        """The usual call: alumni keep the check up data they were retired with"""
+        self.assertEqual(self.checks_after_update("Alumni", exclude="alumni"), set())
+
+    def test_another_status_is_not_affected(self):
+        """Only the excluded statuses are skipped"""
+        self.assertEqual(
+            self.checks_after_update("Under revision", exclude="alumni"), {"014"}
+        )
+
+    def test_the_values_are_slugified(self):
+        """`-e "Qiskit Project"` and `-e qiskit-project` are the same"""
+        for spelling in ["Qiskit Project", "qiskit-project", "QISKIT_PROJECT"]:
+            with self.subTest(exclude=spelling):
+                self.assertEqual(
+                    self.checks_after_update("Qiskit Project", spelling), set()
+                )
+
+
+class TestUpdateCheckupsRefusesAVoidReport(UpdateStatusTestCase):
+    """A run that produced no verdicts must raise, never be written.
+
+    `Member.update_checkups` rebuilds `member.checks` from the report, so an empty one
+    reads as "passes everything" and drops every record, hand-written explanations and
+    `since` clocks included. The weekly run of 2026-10-29 did exactly that to 91 records
+    across 73 members: a checker node id stopped resolving, and because the exception
+    came from a *collection* hook the run still exited green.
+    """
+
+    CHECKER = "checkup_description.py::checkup_014"
+
+    def failing_member(self):
+        """A member with [014] recorded, the thing a void report would drop"""
+        member = self.add_member()
+        member.description = "banana " * 30
+        self.cli_members.dao.write(member)
+        with redirect_stdout(io.StringIO()):
+            self.cli_members.update_checkups(checker=self.CHECKER)
+        self.assertEqual({"014"}, set(self.cli_members.dao[member.name_id].checks))
+        return member.name_id
+
+    def test_a_crash_in_a_collection_hook_raises(self):
+        """The 2026-10-29 shape exactly: the node id lookup that
+        `pytest_collection_modifyitems` does raises, so no check up ever runs."""
+        name_id = self.failing_member()
+        with mock.patch.object(
+            ChecksToml,
+            "id_by_pytest_node",
+            side_effect=AttributeError("nodeid ... not found as a checker"),
+        ):
+            with self.assertRaises(EcosystemError):
+                with redirect_stdout(io.StringIO()):
+                    self.cli_members.update_checkups(checker=self.CHECKER)
+        self.assertEqual({"014"}, set(self.cli_members.dao[name_id].checks))
+
+    def test_no_tests_collected_raises(self):
+        """A checker name that collects nothing is a typo, not a clean bill of health."""
+        name_id = self.failing_member()
+        with self.assertRaises(EcosystemError):
+            with redirect_stdout(io.StringIO()):
+                self.cli_members.update_checkups(
+                    checker="checkup_description.py::checkup_does_not_exist"
+                )
+        self.assertEqual({"014"}, set(self.cli_members.dao[name_id].checks))
+
+
+class TestUpdateCheckupsKeepsSince(UpdateStatusTestCase):
+    """`member.checks.<id>.since` is the day a check up started failing, so a run that finds
+    it still failing has to keep it. See `Member.update_checkups`"""
+
+    CHECKER = "checkup_description.py::checkup_014"
+
+    def failing_member(self):
+        """A member whose description is too long, so [014] is recorded on it"""
+        member = self.add_member()
+        member.description = "banana " * 30
+        self.cli_members.dao.write(member)
+        self.update_checkups()
+        return member.name_id
+
+    def update_checkups(self):
+        """Runs only the check up this test case is about"""
+        with redirect_stdout(io.StringIO()):
+            self.cli_members.update_checkups(checker=self.CHECKER)
+
+    def checkup(self, name_id):
+        """The [014] check up as it is recorded in the member file"""
+        return record(self.cli_members.dao[name_id], "014")
+
+    def failing_for(self, name_id, days, xfailed_until=None):
+        """Backdates the check up, as one recorded `days` ago, optionally with an explanation
+        valid until `xfailed_until`"""
+        member = self.cli_members.dao[name_id]
+        stored = record(member, "014")
+        stored.since = date.today() - timedelta(days=days)
+        if xfailed_until:
+            stored.xfailed = "explained: shortened upstream"
+            stored.xfailed_until = xfailed_until
+        self.cli_members.dao.write(member)
+
+    def test_a_plain_failure_keeps_its_since(self):
+        """The baseline: a check up that keeps failing keeps the date it started failing"""
+        name_id = self.failing_member()
+        self.failing_for(name_id, 100)
+        self.update_checkups()
+        self.assertEqual(
+            self.checkup(name_id).since, date.today() - timedelta(days=100)
+        )
+
+    def test_an_explained_failure_keeps_its_since(self):
+        """A valid explanation does not erase the date: the report carries the explanation
+        and not the date, so the one in the member file is the only one there is"""
+        name_id = self.failing_member()
+        self.failing_for(name_id, 100, xfailed_until=date.today() + timedelta(days=30))
+        self.update_checkups()
+        self.assertEqual(
+            self.checkup(name_id).since, date.today() - timedelta(days=100)
+        )
+
+    def test_the_cure_period_does_not_restart_after_an_explanation(self):
+        """What the date is for: when the explanation expires, the cure period is counted
+        from the original failure and not from the day the explanation ran out"""
+        name_id = self.failing_member()
+        self.failing_for(name_id, 100, xfailed_until=date.today() + timedelta(days=3))
+        self.update_checkups()  # a run while the explanation is still valid
+
+        member = self.cli_members.dao[name_id]
+        record(member, "014").xfailed_until = date.today() - timedelta(days=1)
+        self.cli_members.dao.write(member)
+        self.update_checkups()  # and one after it expired
+
+        checkup = self.checkup(name_id)
+        self.assertEqual(checkup.since, date.today() - timedelta(days=100))
+        self.assertTrue(checkup.cure_period_expired)
+
+
+class TestUpdateCheckupsLog(UpdateStatusTestCase):
+    """What a run says about each project, which is all the weekly workflow log shows.
+    See `CliMembers.update_checkups` and `CliMembers._log_checkup`"""
+
+    CHECKER = "checkup_description.py::checkup_014"
+
+    def log_of(self, member):
+        """The lines the run logs about such a member"""
+        self.cli_members.dao.write(member)
+        with self.assertLogs("ecosystem", level="INFO") as logged:
+            with redirect_stdout(io.StringIO()):
+                self.cli_members.update_checkups(checker=self.CHECKER)
+        return "\n".join(logged.output)
+
+    def failing_member(self, **checkup_kwargs):
+        """A member whose description is too long, so [014] is recorded on it"""
+        member = self.add_member()
+        member.description = "banana " * 30
+        if checkup_kwargs:
+            member.checks = {"014": [CheckData("014", **checkup_kwargs)]}
+        return member
+
+    def test_a_project_passing_everything_says_so(self):
+        """The line most projects get, and the only one that is good news"""
+        self.assertIn("passed all the checkups", self.log_of(self.add_member()))
+
+    def test_a_new_failure_starts_its_cure_period(self):
+        """Recorded today, so there is nothing to count down yet"""
+        self.assertIn("cure period starts now", self.log_of(self.failing_member()))
+
+    def test_an_older_failure_counts_down(self):
+        """The days left is what tells a maintainer how urgent the check up is"""
+        member = self.failing_member(since=date.today() - timedelta(days=10))
+        self.assertIn("80 days left in the cure period", self.log_of(member))
+
+    def test_an_explained_failure_says_when_the_explanation_expires(self):
+        """An `xfailed` is not counted against the project, so it logs its own deadline"""
+        member = self.failing_member(
+            xfailed="shortened upstream", xfailed_until=date.today() + timedelta(days=5)
+        )
+        self.assertIn("the explanation expires on", self.log_of(member))
+
+    def test_an_explanation_without_an_expiration_date_says_so(self):
+        """`xfailed` with no `xfailed_until`: there is no date to print instead"""
+        member = self.failing_member(xfailed="shortened upstream")
+        self.assertIn("the explanation does not expire", self.log_of(member))
+
+    def test_an_expired_explanation_is_announced(self):
+        """It is the one line saying the check up changed meaning in this run"""
+        member = self.failing_member(
+            xfailed="shortened upstream", xfailed_until=date.today() - timedelta(days=1)
+        )
+        self.assertIn("the explanation expired on", self.log_of(member))
+
+
+class TestUpdateSections(UpdateStatusTestCase):
+    """The `update_<section>` commands: each fetches one section and stores it.
+
+    What a fetch finds is `Member`'s business; these are about the command writing it
+    back to the member file, which is what the next command reads.
+    """
+
+    #: section -> what the fetch finds, and the table it ends up in
+    FETCHES = {
+        "badge": (
+            lambda member: setattr(
+                member, "badge", BadgeData(url="https://bit.ly/banana")
+            ),
+            "[badge]",
+        ),
+        "github": (
+            lambda member: setattr(
+                member, "github", GitHubData(owner="MockQiskit", repo="mock-qiskit")
+            ),
+            "[github]",
+        ),
+        "pypi": (
+            lambda member: member.pypi.append(PyPIData(package_name="banana")),
+            "[[pypi]]",
+        ),
+        "julia": (
+            lambda member: member.julia.append(JuliaData(package_name="Banana")),
+            "[[julia]]",
+        ),
+        "python": (
+            lambda member: member.python.append(
+                PythonData(
+                    package_name="banana", source=["pyproject.toml"], deferred=[]
+                )
+            ),
+            "[[python]]",
+        ),
+        "requirements": (
+            lambda member: setattr(
+                member, "requirements", [RequirementsData(file="requirements.txt")]
+            ),
+            "[[requirements]]",
+        ),
+    }
+
+    def member_file(self, member):
+        """The member file as it is on disk"""
+        return (self.path / "members" / f"{member.name_id}.toml").read_text()
+
+    def test_what_the_fetch_finds_is_stored(self):
+        """Nothing here reaches the network: the fetch itself is stood in for"""
+        for section, (fetch, table) in self.FETCHES.items():
+            with self.subTest(section=section):
+                member = self.add_member()
+                with mock.patch.object(
+                    Member, f"update_{section}", autospec=True, side_effect=fetch
+                ):
+                    getattr(self.cli_members, f"update_{section}")()
+                self.assertIn(table, self.member_file(member))
+
+    def test_only_the_member_named_is_fetched(self):
+        """A full run is 160-odd members, so there is a way to do one of them"""
+        member = self.add_member()
+        other = self.add_member()
+        fetch, _ = self.FETCHES["badge"]
+        with mock.patch.object(
+            Member, "update_badge", autospec=True, side_effect=fetch
+        ) as update_badge:
+            self.cli_members.update_badge(member.short_uuid)
+        update_badge.assert_called_once()
+        self.assertNotIn("[badge]", self.member_file(other))

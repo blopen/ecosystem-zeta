@@ -1,0 +1,60 @@
+name = "Quantum Fragment Methods"
+url = "https://github.com/qiskit-community/quantum-fragment-methods"
+submission_number = 1347
+description = "A Python package for quantum chemistry tailored toward fragment-based embedding and quantum algorithms for macromolecules."
+labels = ["chemistry"]
+interfaces = ["Python"]
+category = "Application"
+reference_paper = "https://arxiv.org/abs/2512.17130"
+packages = []
+uuid = "cc4954fc-12f8-421c-833b-f8de1328cdc0"
+maturity = "experimental"
+status = "Under revision"
+
+[github]
+url = "https://github.com/qiskit-community/quantum-fragment-methods"
+owner = "qiskit-community"
+repo = "quantum-fragment-methods"
+stars = 16
+homepage = "https://arxiv.org/pdf/2512.17130"
+license = "Apache-2.0"
+description = " A Python package for quantum chemistry tailored toward fragment-based embedding and quantum algorithms applied to macromolecule si..."
+created_at = 2026-04-15
+last_commit = 2026-11-18
+last_activity = 2026-11-18
+topics = [
+  "biochemistry",
+  "biophysics",
+  "qiskit",
+  "quantum",
+  "quantum-algorithms",
+  "quantum-chemistry",
+  "quantum-computing",
+  "quantum-mechanics",
+]
+
+[badge]
+url = "https://qisk.it/e-cc4954fc"
+style = "flat"
+
+[[python]]
+package_name = "quantum-fragment-methods"
+version = "0.0.1"
+license = "Apache-2.0"
+description = "Fragment-based Wavefunction Embedding framework for quantum simulation of macromolecules"
+requires_python = ">=3.8"
+requires_qiskit = ">=1.0.0"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []
+
+[[checks.Q03]]
+since = 2026-09-28
+details = "The qiskit requirement in the quantum-fragment-methods manifest in the repository allows a not-yet-released major version of Qiskit"
+discussion = "https://github.com/qiskit-community/quantum-fragment-methods/issues/13"
+subtest = "python:quantum-fragment-methods"
+importance = "RECOMMENDATION"

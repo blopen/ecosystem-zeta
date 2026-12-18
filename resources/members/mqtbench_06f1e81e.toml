@@ -1,0 +1,62 @@
+name = "MQT Bench"
+url = "https://github.com/munich-quantum-toolkit/bench"
+submission_number = 823
+description = "A circuit benchmark suite offering the same algorithms across abstraction levels to evaluate quantum software tools and hardware."
+license = "MIT"
+contact_info = "quantum.cda@xcit.tum.de"
+affiliations = "Technical University of Munich (TUM), Germany"
+labels = ["circuit optimization", "research", "benchmarking"]
+interfaces = ["Python"]
+website = "https://www.cda.cit.tum.de/mqtbench/"
+category = "Application"
+reference_paper = "https://quantum-journal.org/papers/q-2023-07-20-1062/"
+documentation = "https://mqt.readthedocs.io/projects/bench/"
+packages = ["https://pypi.org/project/mqt-bench/"]
+uuid = "06f1e81e-e82a-4fc2-88b5-60b532248af1"
+maturity = "experimental"
+
+[github]
+url = "https://github.com/munich-quantum-toolkit/bench"
+owner = "munich-quantum-toolkit"
+repo = "bench"
+stars = 137
+homepage = "https://mqt-bench.app/"
+license = "MIT"
+description = "MQT Bench - A Tool for Benchmarking Quantum Software Tools"
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2021-11-05
+last_commit = 2026-12-17
+last_activity = 2026-12-17
+topics = [
+  "benchmarking",
+  "mqsc",
+  "mqt",
+  "performance-testing",
+  "qiskit",
+  "quantum-circuits",
+  "quantum-computing",
+  "tum",
+]
+
+[badge]
+url = "https://qisk.it/e-06f1e81e"
+style = "flat"
+
+[[pypi]]
+package_name = "mqt-bench"
+version = "2.4.0"
+last_release_date = 2026-11-13
+license = "MIT"
+description = "MQT Bench - A MQT tool for Benchmarking Quantum Software Tools"
+url = "https://pypi.org/project/mqt-bench/"
+development_status = "5 - Production/Stable"
+status = "active"
+maintainers = ["https://pypi.org/org/munich-quantum-toolkit/"]
+requires_qiskit = "<3,>=2.5.2"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 6745
+last_180_days_downloads = 36033

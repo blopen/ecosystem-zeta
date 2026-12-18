@@ -1,0 +1,48 @@
+name = "qiskit-noise-learning"
+url = "https://github.com/Qiskit/qiskit-noise-learning"
+description = "Toolkit for randomization-based characterization of quantum noise, such as layer noise learning."
+labels = ["error mitigation", "benchmarking"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Noise Management"
+packages = []
+uuid = "25fea67d-3f93-4252-bc51-33c3b20c2331"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/qiskit-noise-learning"
+owner = "Qiskit"
+repo = "qiskit-noise-learning"
+stars = 11
+homepage = "https://quantum.cloud.ibm.com/docs/en/addons/qiskit-noise-learning"
+license = "Apache-2.0"
+description = "A toolkit for randomization-based quantum noise characterization."
+created_at = 2026-04-13
+last_commit = 2026-11-30
+last_activity = 2026-12-17
+
+[badge]
+url = "https://qisk.it/e-25fea67d"
+style = "flat"
+
+[[python]]
+package_name = "qiskit-noise-learning"
+description = "A toolkit for randomization-based quantum noise characterization."
+requires_python = ">=3.11"
+requires_qiskit = "<3,>=2.5.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = ["version"]
+
+[[python.requires]]
+specifier = ">=0"
+extra = "docs"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"

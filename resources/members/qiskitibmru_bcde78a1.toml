@@ -1,0 +1,51 @@
+name = "QiskitIBMRuntime.jl"
+url = "https://github.com/Qiskit/QiskitIBMRuntime.jl"
+submission_number = 1172
+description = "Execute circuits on an IBM Quantum computer from the Julia programming language"
+labels = ["provider", "cloud service"]
+interfaces = ["Julia"]
+ibm_maintained = true
+category = "Compute provider"
+documentation = "https://qiskit.github.io/QiskitIBMRuntime.jl"
+packages = ["https://juliahub.com/ui/Packages/General/QiskitIBMRuntime"]
+uuid = "bcde78a1-0171-4de1-9542-5e20d0c02693"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/QiskitIBMRuntime.jl"
+owner = "Qiskit"
+repo = "QiskitIBMRuntime.jl"
+stars = 4
+homepage = "https://qiskit.github.io/QiskitIBMRuntime.jl/"
+license = "Apache-2.0"
+description = "Execute circuits on an IBM quantum computer from Julia, using the Qiskit IBM Runtime service"
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2026-02-12
+last_commit = 2026-10-27
+last_activity = 2026-12-04
+topics = ["qiskit"]
+
+[badge]
+url = "https://qisk.it/e-bcde78a1"
+style = "flat"
+
+[[julia]]
+package_name = "QiskitIBMRuntime"
+registry = "General"
+version = "0.3.2"
+homepage = "https://qiskit.github.io/QiskitIBMRuntime.jl/"
+release_date = 2026-10-01
+requires_julia = ["1.10.0 - 1"]
+requires_qiskit = ["0.4 - 0.5"]
+juliahub_url = "https://juliahub.com/ui/Packages/General/QiskitIBMRuntime"
+uuid = "1f74880b-c9c8-4af4-a333-b5b4aaaec6f5"
+estimated_unique_users = 37
+monthly_downloads = 13
+total_downloads = 55
+
+[[checks.J00]]
+since = 2026-07-09
+details = "The Julia package QiskitIBMRuntime does not have a declared license"
+importance = "RECOMMENDATION"

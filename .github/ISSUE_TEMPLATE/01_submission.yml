@@ -1,0 +1,226 @@
+name: 🆕 Submit a project to the Qiskit Ecosystem
+description: Request that a project be included in the Qiskit Ecosystem
+title: '[Submission]: <project name> '
+labels: [submission]
+body:
+- id: criteria
+  type: markdown
+  attributes:
+    value: |
+      ### Criteria
+
+      To join the Qiskit Ecosystem, the project must:
+        * Build on, interface with, or extend the [Qiskit](https://www.ibm.com/quantum/qiskit) or the [IBM Quantum services](https://quantum.cloud.ibm.com/) in some way.
+        * Be compatible with Qiskit 2.0 (or newer).
+        * Have an [OSI-approved](https://opensource.org/licenses) open-source license (preferably Apache 2.0 or MIT).
+        * Adhere to [Qiskit's Code of Conduct](https://qisk.it/coc) (you can enforce your own code of conduct in addition to this one).
+        * Have shown maintainer activity within the last 6 months, such as a commit.
+
+      If you have any questions, please reach out through the `#qiskit-ecosystem` channel on [Slack](https://qisk.it/join-slack).
+- id: name
+  type: input
+  validations:
+    required: true
+  attributes:
+    label: Project name
+    description: >
+      Title of your project as it will appear on
+      [qisk.it/ecosystem](https://qisk.it/ecosystem).
+    placeholder: Qiskit Banana Compiler
+- id: description
+  type: textarea
+  validations:
+    required: true
+  attributes:
+    label: Description
+    description: >
+      1-2 sentences to appear under your project on
+      [https://qisk.it/ecosystem](https://qisk.it/ecosystem).
+      Keep it under 135 characters. If empty, it will be taken from somewhere else.
+    placeholder: >
+      Compile bananas into Qiskit quantum circuits.
+      Supports all modern devices, including Musa × paradisiaca.
+    render: text
+- id: contact_info
+  type: input
+  validations:
+    required: false
+  attributes:
+    label: Contact email
+    description: Author's contact email address.
+    placeholder: author@banana-compiler.org
+- id: category
+  type: dropdown
+  validations:
+    required: true
+  attributes:
+    label: Category
+    description: >
+      What kind of software is this? See examples by filtering by type in
+      [qisk.it/ecosystem](https://qisk.it/ecosystem). If "other," please explain later
+      in a comment.
+    multiple: false
+    options:
+    - Select one...
+    - SDK
+    - Application
+    - Tooling
+    - Compute provider
+    - Circuit simulator
+    - Transpiler plugin
+    - Language binding
+    - Converter
+    - Noise Management
+    - Game/Educational
+    - Paper artifact
+    - Other
+    default: 0
+- id: labels
+  type: dropdown
+  attributes:
+    description: >
+      Labels are how users discover your project on
+      [qisk.it/ecosystem](https://qisk.it/ecosystem). If
+      you don't think any existing labels apply to your project, leave a
+      comment after submitting your issue requesting a new label. [More info for each label classification](https://qisk.it/ecosystem-labels)
+
+       **Mark up to 5**
+    label: Labels
+    multiple: true
+    options:
+    - chemistry
+    - error correction
+    - error mitigation
+    - finance
+    - QML
+    - optimization
+    - physics
+    - provider
+    - cloud service
+    - HPC
+    - quantum information
+    - research
+    - demo
+    - utility-scale
+    - circuit building
+    - circuit optimization
+    - unitary synthesis
+    - high-level synthesis
+    - openqasm
+    - Hamiltonian simulation
+    - tensor networks
+    - benchmarking
+    - GPU
+    - AI/LLM
+    - documentation
+    - environment setup
+- id: interfaces
+  type: dropdown
+  validations:
+    required: true
+  attributes:
+    label: Interface/API
+    description: >
+      How does a user inteface with this software? From which language can it it be called? [More info for each interface classification](https://qisk.it/ecosystem-interfaces)
+      Choose more than one if necessary.
+    multiple: true
+    options:
+    - Python
+    - Rust
+    - C
+    - C++
+    - Fortran
+    - Julia
+    - OCaml
+    - Java
+    - COBOL
+    - Other language
+    - Command-line interface (CLI)
+    - Graphical User Interface (GUI)
+    - Web interface
+    - Other interface
+- id: maturity
+  type: dropdown
+  validations:
+    required: true
+  attributes:
+    label: Stability and support expecations
+    description: >
+      How mature is this project in terms of maintaince expectation and stability?
+      Are breaking change expected (`experimental`)?
+      The plan is just to do minimum bugfixing (`bugfixing only`) or not even that `as-is`?
+      
+      [More info for each maturity classification](https://qisk.it/ecosystem-maturity)
+    multiple: false
+    options:
+    - production-ready
+    - experimental
+    - bugfixing only
+    - as-is
+    default: 0
+- type: markdown
+  attributes:
+    value: '---'
+- type: markdown
+  attributes:
+    value: '### URLs'
+- id: source_url
+  type: input
+  attributes:
+    label: GitHub repository
+    description: Link to the GitHub repository where the source code lives. It 
+      can include branches or subfolders.
+    placeholder: https://github.com/somebody/banana-compiler
+  validations:
+    required: true
+- id: home_url
+  type: input
+  attributes:
+    label: Home page
+    description: Link to the project's main site, if any.
+    placeholder: https://banana-compiler.org
+  validations:
+    required: false
+- id: docs_url
+  type: input
+  attributes:
+    label: Documentation
+    description: Link to the project's documentation website, if any.
+    placeholder: https://banana-compiler.org/documentation
+  validations:
+    required: false
+- id: package_urls
+  type: textarea
+  attributes:
+    label: Packages
+    description: >
+      List the links for all the packages that are built from the project, one per
+      line. This includes if the project is `pip install`-able from its repository, and
+      the requirements file the project declares its Qiskit dependency in.
+    placeholder: |
+      https://pypi.org/project/banana-compiler
+      https://pypi.org/project/banana-compiler-hpc
+      https://crates.io/crates/rusty-banana-compiler
+      https://marketplace.visualstudio.com/items?itemName=banana-code-assistance
+      https://github.com/banana-org/banana-compiler/blob/main/experiments/pyproject.toml
+      https://github.com/banana-org/banana-compiler/blob/main/docs/requirements.txt
+      https://github.com/banana-org/banana-compiler/blob/main/images/*/requirements*.txt
+    render: text
+- id: paper_url
+  type: input
+  validations:
+    required: false
+  attributes:
+    label: Reference paper
+    description: If the project is based on a paper, you can link it here.
+    placeholder: https://arxiv.org/abs/5555.22222
+- type: markdown
+  attributes:
+    value: '---'
+- id: terms
+  type: checkboxes
+  attributes:
+    label: Code of Conduct
+    options:
+    - label: I agree to follow the [Qiskit Code of Conduct](https://qisk.it/coc)
+      required: true

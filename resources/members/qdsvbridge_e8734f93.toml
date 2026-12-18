@@ -1,0 +1,56 @@
+name = "QDSV Bridge"
+url = "https://github.com/qdsvquantum-afk/qdsv-bridge"
+submission_number = 1211
+description = "A problem-first semantic-to-circuit SDK with canonical and exact optimized logical artifacts for Qiskit/OpenQASM workflows"
+contact_info = "jaimeajl@qruba.site"
+labels = [
+  "circuit building",
+  "circuit optimization",
+  "openqasm",
+  "cloud service",
+  "high-level synthesis",
+]
+interfaces = ["Python", "Command-line interface (CLI)"]
+category = "SDK"
+reference_paper = "https://arxiv.org/abs/2606.19312"
+documentation = "https://qdsvquantum-afk.github.io/qdsv-bridge/"
+packages = ["https://pypi.org/project/qdsv-bridge/"]
+uuid = "e8734f93-a72a-47fe-a3f4-dc9b8e54a6fb"
+maturity = "experimental"
+status = "Early Project"
+
+[github]
+url = "https://github.com/qdsvquantum-afk/qdsv-bridge"
+owner = "qdsvquantum-afk"
+repo = "qdsv-bridge"
+stars = 0
+license = "MIT"
+description = "QDSV Bridge SDK: controlled semantic-to-IR, oracle and circuit-blueprint compilation for supported quantum problem families."
+created_at = 2026-06-01
+last_commit = 2026-11-24
+last_activity = 2026-11-24
+
+[badge]
+url = "https://qisk.it/e-e8734f93"
+style = "flat"
+
+[[pypi]]
+package_name = "qdsv-bridge"
+version = "0.7.4"
+last_release_date = 2026-10-18
+license = "MIT"
+description = "Public Technical Preview SDK for portable QDSV Bridge artifacts."
+url = "https://pypi.org/project/qdsv-bridge/"
+development_status = "4 - Beta"
+status = "active"
+maintainers = ["https://pypi.org/user/jalexanderjlozano/"]
+last_month_downloads = 168
+last_180_days_downloads = 4424
+
+[[pypi.requires]]
+specifier = "<3,>=2.3"
+extra = "qiskit"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"

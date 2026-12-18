@@ -1,0 +1,38 @@
+name = "Qubit"
+url = "https://github.com/R-D-BioTech-Alaska/Qubit"
+submission_number = 912
+description = "Implements real-world n-level Cubit (physics) and Qubit (Qiskit) abstractions with subspace, noise, and device realism."
+license = "PolyForm-Strict-1.0.0"
+contact_info = "contact@qelm.org"
+affiliations = "R&D BioTech Alaska"
+labels = ["research", "physics"]
+interfaces = ["Python"]
+category = "Circuit simulator"
+packages = []
+uuid = "5870b3e3-0c86-4506-aa73-1d6b1f172b7c"
+maturity = "production-ready"
+status = "Alumni"
+
+[github]
+url = "https://github.com/R-D-BioTech-Alaska/Qubit"
+owner = "R-D-BioTech-Alaska"
+repo = "Qubit"
+
+[badge]
+url = "https://qisk.it/e-5870b3e3"
+style = "flat"
+
+[[checks.G09]]
+since = 2026-09-24
+details = "member.github.license does not exist"
+importance = "RECOMMENDATION"
+
+[[checks.G15]]
+since = 2026-11-11
+details = "The GitHub repository has no description, the one line that introduces the project on its repository page and in every GitHub listing it appears in"
+importance = "NICE-TO-HAVE"
+
+[[checks.O02]]
+since = 2026-09-24
+details = "member.license is not OSI-approved"
+importance = "IMPORTANT"

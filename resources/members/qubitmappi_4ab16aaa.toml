@@ -1,0 +1,57 @@
+name = "Qiskit Qubit Mapping Toolkit"
+url = "https://github.com/RexRowan/Qiskit-Qubit-Mapping-Toolkit"
+submission_number = 1311
+description = "Graph-theoretic initial layout and routing heuristics for mapping logical Qiskit circuits onto hardware coupling maps."
+contact_info = "titaniumdavinci@gmail.com"
+labels = ["circuit optimization", "research", "quantum information"]
+interfaces = ["Python"]
+category = "Transpiler plugin"
+packages = ["https://pypi.org/project/qiskit-qubit-mapping-toolkit/"]
+uuid = "4ab16aaa-f5d5-47ba-a97f-4519a31b57e9"
+maturity = "experimental"
+status = "Under revision"
+
+[github]
+url = "https://github.com/RexRowan/Qiskit-Qubit-Mapping-Toolkit"
+owner = "RexRowan"
+repo = "Qiskit-Qubit-Mapping-Toolkit"
+stars = 0
+license = "Apache-2.0"
+description = "Graph-theoretic initial layout and routing heuristics for mapping logical Qiskit circuits onto hardware coupling maps."
+created_at = 2026-08-17
+last_commit = 2026-08-21
+last_activity = 2026-08-21
+topics = ["mapping-algorithms", "transpiler"]
+
+[badge]
+url = "https://qisk.it/e-4ab16aaa"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-qubit-mapping-toolkit"
+version = "0.1.1"
+last_release_date = 2026-08-17
+license = "Apache-2.0"
+description = "Graph-theoretic initial layout and routing heuristics for mapping Qiskit circuits onto hardware coupling maps."
+url = "https://pypi.org/project/qiskit-qubit-mapping-toolkit/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = ["https://pypi.org/user/MeanMachineRex/"]
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 31
+last_180_days_downloads = 371
+
+[[checks.G12]]
+since = 2026-11-26
+details = "Last commit was more than (project_age * 2/3) months ago. This might be a sign of a project with good initial momentum that is decelerating."
+importance = "IMPORTANT"
+
+[[checks.G14]]
+xfailed = "membership predates the checkup"
+since = 2026-11-01
+details = "`qiskit` is not among the GitHub repository topics, so the repository does not show up in github.com/topics/qiskit"
+importance = "NICE-TO-HAVE"

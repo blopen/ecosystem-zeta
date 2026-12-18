@@ -1,29 +1,25 @@
 name: Ecosystem | Submission
 
-###
-# - install deps
-# - parse issue
-# - create pr
-
 on:
   issues:
-    types: [opened, edited, reopened, closed]
+    types: [edited, reopened, transferred, labeled]
 
 jobs:
   submission_workflow:
-    concurrency:
-      group: ci-${{ github.event.issue.title }}
-      cancel-in-progress: true
-    if: (startsWith(github.event.issue.title, '[Submission]:') && github.event.action != 'closed')
+    if: contains(github.event.issue.labels.*.name, 'submission') && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: false
+      queue: max
     env:
-      tox_env: "py39"
-      python-version: "3.9"
+      python-version: "3.13"
     steps:
-    # setup deps
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
+      with:
+        token: ${{secrets.REPO_SCOPED_TOKEN}}
     - name: Set up Python ${{ env.python-version }}
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v6
       with:
         python-version: ${{ env.python-version }}
     - name: Install dependencies
@@ -32,53 +28,92 @@ jobs:
         pip install -r requirements.txt
         pip install -r requirements-dev.txt
 
-    # Python workflow
+    - name: Install taplo
+      uses: uncenter/setup-taplo@v2
+      with:
+        version: "0.10.0"
+
+    - name: Find Comment bot comment
+      uses: peter-evans/find-comment@v4
+      if: always()
+      id: fc
+      with:
+        issue-number: ${{ github.event.issue.number }}
+        comment-author: 'github-actions[bot]'
+        body-includes: Check out the logs
     - name: Parse submission
       id: parse-issue
       env:
         ISSUE_BODY: ${{ github.event.issue.body }}
-      run: python manager.py ci add_member_from_issue --body="$ISSUE_BODY"
+        ISSUE_NUMBER: ${{ github.event.issue.number }}
+      run:
+        python manager.py ci add_member_from_issue --body="$ISSUE_BODY" --number=$ISSUE_NUMBER
 
-    # Create PR
+    - name: Run taplo formatter on TOML files
+      run: RUST_LOG=error taplo fmt resources/members/*.toml
+
     - name: Commit changes and create pull request
       id: cpr
-      uses: peter-evans/create-pull-request@v5
+      if: success()
+      uses: peter-evans/create-pull-request@v8
       with:
-        commit-message: Submission - Add ${{ steps.parse-issue.outputs.SUBMISSION_NAME }} to list.
-        title: Add ${{ steps.parse-issue.outputs.SUBMISSION_NAME }} to list.
-        body: |
-          Add ${{ steps.parse-issue.outputs.SUBMISSION_NAME }} to list.
+        token: ${{secrets.REPO_SCOPED_TOKEN}}
+        draft: always-true
+        add-paths: resources/members/*_${{ steps.parse-issue.outputs.SUBMISSION_SHORT_UUID }}.toml
+        author: qiskit-bot <qiskit-bot@users.noreply.github.com>
+        commit-message: |
+          Submission - Add ${{ steps.parse-issue.outputs.SUBMISSION_NAME }} as a member
+        
+        
+          Co-authored-by: ${{ github.event.issue.user.login }} <${{ github.event.issue.user.login }}@users.noreply.github.com>
 
-          ---
-          Closes #${{ github.event.issue.number }}
-        branch: submission-${{ github.event.issue.number }}
+        title: Add ${{ steps.parse-issue.outputs.SUBMISSION_NAME }}
+        body: |
+          Nomination for: ${{ steps.parse-issue.outputs.SUBMISSION_NAME }}
+          
+          By @${{ github.event.issue.user.login }}, via #${{ github.event.issue.number }}
+
+        branch: submission-${{ steps.parse-issue.outputs.SUBMISSION_SHORT_UUID }}
         labels: submission
 
-  followup_workflow:
-    concurrency:
-      group: ci-${{ github.event.issue.title }}
-      cancel-in-progress: true
-    if: >
-      startsWith(github.event.issue.title, '[Submission]:')
-      && github.event.action == 'closed'
-      && github.event.pull_request.merged == true
-      && contains(github.event.issue.labels.*.name, 'submission')
-    runs-on: ubuntu-latest
-    steps:
-    - name: Create comment on success
-      uses: peter-evans/create-or-update-comment@v3
+    - name: Make comment on validated submission
+      if: success() && steps.cpr.outputs.pull-request-number
+      uses: peter-evans/create-or-update-comment@v5
       with:
+        comment-id: ${{ steps.fc.outputs.comment-id }}
         issue-number: ${{ github.event.issue.number }}
+        token: ${{ secrets.GITHUB_TOKEN }}
+        edit-mode: replace
         body: |
-          Hello @${{ github.event.issue.user.login }}! You joined the Qiskit ecosystem recently, here are some follow up actions you can take to make the most of the program:
+          Thanks for your submission! :white_check_mark:
+          
+          Let's close this issue in favor of the PR #${{ steps.cpr.outputs.pull-request-number }}. We can move the conversation about this project there.
 
-          :speech_balloon: Join other Qiskit ecosystem developers in the [Slack channel #qiskit-ecosystem](https://qiskit.slack.com/archives/C04RHE56N93) (if you are not in the Qiskit workspace yet, [sign up](https://qisk.it/join-slack))
+          > [!IMPORTANT]  
+          > **The submitted project is not yet approved**. It will be once PR #${{ steps.cpr.outputs.pull-request-number }} is reviewed and merged.
+          > You can still make changes as code comments in that PR.
+           
+          <sub>Curious about the submission validation? [Check out the logs here](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/job/${{ job.check_run_id }}).</sub>
 
-          :mega: Showcase your project by
+    - name: Close issue
+      if: success()
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: gh issue close ${{ github.event.issue.number }}
 
-          * [Writing a blog for your project](https://github.com/qiskit-community/ecosystem/wiki/Write-a-Blog-for-your-Project): reach out to Abby Mitchell via Slack or [email](mailto:abby.s.mitchell@ibm.com) if you'd like to be featured on the Qiskit blog
-          * Presenting at a [Qiskit Demoday](https://github.com/Qiskit/feedback/wiki/Qiskit-DemoDays): reach out to Luciano Bello via Slack or [email](mailto:BEL@zurich.ibm.com) to request a slot to demo your project)
+    - name: Make comment on failed submission
+      if: failure()
+      uses: peter-evans/create-or-update-comment@v5
+      with:
+        comment-id: ${{ steps.fc.outputs.comment-id }}
+        issue-number: ${{ github.event.issue.number }}
+        token: ${{ secrets.GITHUB_TOKEN }}
+        edit-mode: replace
+        body: |
+          The submission validation failed :x:
 
-          :stethoscope: Get support integrating with Qiskit, including updating your project to Qiskit 1.0, using our [documentation theme](https://github.com/Qiskit/qiskit_sphinx_theme), and integrating with the transpiler plugin system. Reach out to Frank Harkins via [email](mailto:francis.harkins@ibm.com) for any questions or suggestions about working with Qiskit.
+          [Check out the logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/job/${{ job.check_run_id }}).
 
-          It's great having you as a part of the ecosystem!
+          > [!TIP]
+          > Edit the issue (using the ellipsis button on the upper-right corner) and try to fix the problems in the data validation.
+          > The validation will re-run automatically after that. Once the validations pass, this issue will be closed and a PR will be created.

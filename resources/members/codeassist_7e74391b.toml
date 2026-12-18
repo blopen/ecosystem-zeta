@@ -1,0 +1,45 @@
+name = "Qiskit Code Assistant for VSCode"
+url = "https://github.com/Qiskit/qiskit-code-assistant-vscode"
+submission_number = 995
+description = "VSCode extension to use the Qiskit Code Assistant"
+labels = ["cloud service", "AI/LLM"]
+interfaces = ["Other interface"]
+ibm_maintained = true
+category = "Tooling"
+documentation = "https://quantum.cloud.ibm.com/docs/guides/qiskit-code-assistant"
+packages = [
+  "status-404://marketplace.visualstudio.com/items?itemName=qiskit.qiskit-vscode",
+  "https://open-vsx.org/extension/qiskit/qiskit-vscode",
+]
+uuid = "7e74391b-0b86-46d6-bcd5-d2305c9e5338"
+maturity = "production-ready"
+status = "Alumni"
+
+[github]
+url = "https://github.com/Qiskit/qiskit-code-assistant-vscode"
+owner = "Qiskit"
+repo = "qiskit-code-assistant-vscode"
+stars = 95
+homepage = "https://marketplace.visualstudio.com/items?itemName=Qiskit.qiskit-vscode"
+license = "Apache-2.0"
+description = "A VSCode extension to use the Qiskit Code Assistant (Beta)"
+estimated_contributors = 12
+total_dependent_repositories = 0
+total_dependent_packages = 0
+archived = true
+last_commit = 2026-05-29
+last_activity = 2026-05-29
+
+[badge]
+url = "https://qisk.it/e-7e74391b"
+style = "flat"
+
+[[checks.016]]
+since = 2026-11-11
+details = "does not resolve: member.packages (https://marketplace.visualstudio.com/items?itemName=qiskit.qiskit-vscode)"
+importance = "CRITICAL"
+
+[[checks.G05]]
+since = 2026-07-02
+details = "GitHub repository https://github.com/Qiskit/qiskit-code-assistant-vscode archived and project is not `as-is`"
+importance = "CRITICAL"

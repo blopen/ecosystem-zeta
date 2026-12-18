@@ -1,0 +1,48 @@
+name = "Pauli Propagation"
+url = "https://github.com/Qiskit/pauli-prop"
+submission_number = 1172
+description = "Library for performing Pauli propagation"
+labels = ["utility-scale", "quantum information"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Circuit simulator"
+documentation = "https://qiskit.github.io/pauli-prop/"
+packages = ["https://pypi.org/project/pauli-prop/"]
+uuid = "3ae8c34d-7aa4-4759-84d5-e518c466a56c"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/pauli-prop"
+owner = "Qiskit"
+repo = "pauli-prop"
+stars = 13
+homepage = "https://quantum.cloud.ibm.com/docs/addons/pauli-prop"
+license = "Apache-2.0"
+description = "Library for performing Pauli propagation"
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-09-18
+last_commit = 2026-12-01
+last_activity = 2026-12-01
+
+[badge]
+url = "https://qisk.it/e-3ae8c34d"
+style = "flat"
+
+[[pypi]]
+package_name = "pauli-prop"
+version = "0.2.1"
+last_release_date = 2026-08-20
+license = "Apache-2.0"
+description = "Library for performing Pauli propagation."
+url = "https://pypi.org/project/pauli-prop/"
+status = "active"
+maintainers = ["https://pypi.org/org/qiskit/"]
+requires_qiskit = "<3,>=2.1.2"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 4061
+last_180_days_downloads = 26517

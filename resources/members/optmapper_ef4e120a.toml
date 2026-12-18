@@ -1,0 +1,50 @@
+name = "Optimization mapper"
+url = "https://github.com/Qiskit/qiskit-opt-mapper"
+submission_number = 976
+description = "Mapping combinatorial optimization problems to quantum computers"
+license = "Apache-2.0"
+labels = ["utility-scale", "optimization"]
+interfaces = ["Python"]
+ibm_maintained = true
+category = "Application"
+documentation = "https://qiskit.github.io/qiskit-opt-mapper/"
+packages = ["https://pypi.org/project/qiskit-addon-opt-mapper/"]
+uuid = "ef4e120a-f308-4462-86b6-10e7c7ba17c7"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/qiskit-opt-mapper"
+owner = "Qiskit"
+repo = "qiskit-opt-mapper"
+stars = 25
+homepage = "https://qiskit.github.io/qiskit-opt-mapper/"
+license = "Apache-2.0"
+description = "Mapping combinatorial optimization problems to quantum computers"
+estimated_contributors = 23
+total_dependent_repositories = 7
+total_dependent_packages = 4
+created_at = 2025-10-17
+last_commit = 2026-12-17
+last_activity = 2026-12-17
+
+[badge]
+url = "https://qisk.it/e-ef4e120a"
+style = "flat"
+
+[[pypi]]
+package_name = "qiskit-addon-opt-mapper"
+version = "0.1.0"
+last_release_date = 2025-11-03
+license = "Apache-2.0"
+description = "An addon for optimization problem modeling, providing various utilities and enhancements."
+url = "https://pypi.org/project/qiskit-addon-opt-mapper/"
+status = "active"
+maintainers = ["https://pypi.org/org/qiskit/"]
+requires_qiskit = "<3"
+compatible_with_qiskit_v1 = true
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 10138
+last_180_days_downloads = 41682

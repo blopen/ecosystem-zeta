@@ -1,0 +1,47 @@
+name = "QuPort"
+url = "https://github.com/neuralsorcerer/quport"
+submission_number = 1147
+description = "Production-ready Python/Qiskit toolkit for modular multi-QPU circuit mapping, routing, scheduling, and benchmarking."
+labels = ["HPC", "benchmarking", "circuit optimization"]
+interfaces = ["Python"]
+category = "Tooling"
+reference_paper = "https://arxiv.org/abs/2605.12583"
+packages = ["https://pypi.org/project/quport/"]
+uuid = "390ee704-e44f-4134-9a03-0486d77a2ade"
+maturity = "production-ready"
+status = "Early Project"
+
+[github]
+url = "https://github.com/neuralsorcerer/quport"
+owner = "neuralsorcerer"
+repo = "quport"
+stars = 3
+homepage = "https://quport.soumyadipsarkar.com/"
+license = "Apache-2.0"
+description = "QuPort is a production-ready Python and Qiskit toolkit for modeling, mapping, routing, splitting, scheduling, and benchmarking quan..."
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2026-05-09
+last_commit = 2026-12-17
+last_activity = 2026-12-17
+
+[badge]
+url = "https://qisk.it/e-390ee704"
+style = "flat"
+
+[[pypi]]
+package_name = "quport"
+version = "0.1.5"
+last_release_date = 2026-10-10
+license = "Apache-2.0"
+description = "Research-grade multi-QPU mapping, routing, and benchmarking toolkit for NISQ circuit partitioning in Qiskit."
+url = "https://pypi.org/project/quport/"
+status = "active"
+maintainers = ["https://pypi.org/user/neuralsorcerer/"]
+requires_qiskit = "<3,>=2.0.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 125
+last_180_days_downloads = 715

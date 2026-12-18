@@ -1,0 +1,56 @@
+### Project name
+
+Qiskit Banana Compiler
+
+### Description
+
+Compile bananas into Qiskit quantum circuits. Supports all modern devices, including Musa × paradisiaca.
+
+### Contact email
+
+_No response_
+
+### Category
+
+SDK
+
+### Labels
+
+_No response_
+
+### Interface/API
+
+Python
+
+### Stability and support expecations
+
+production-ready
+
+### GitHub repository
+
+https://github.com/somebody/banana-compiler
+
+### Home page
+
+_No response_
+
+### Documentation
+
+_No response_
+
+### Packages
+
+```text
+```
+
+### Reference paper
+
+_No response_
+
+### Code of Conduct
+
+- [x] I agree to follow [Qiskit's Code of Conduct](https://qisk.it/coc)
+
+### Additional submission notes
+
+Other notes that can be ignored

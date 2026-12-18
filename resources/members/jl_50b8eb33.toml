@@ -1,0 +1,51 @@
+name = "Qiskit.jl"
+url = "https://github.com/Qiskit/Qiskit.jl"
+labels = ["circuit building"]
+interfaces = ["Julia"]
+ibm_maintained = true
+category = "Language binding"
+documentation = "https://qiskit.github.io/Qiskit.jl/"
+packages = ["https://juliahub.com/ui/Packages/General/Qiskit"]
+uuid = "50b8eb33-872d-44a4-b8f8-5fafa7712393"
+maturity = "experimental"
+status = "Qiskit Project"
+
+[github]
+url = "https://github.com/Qiskit/Qiskit.jl"
+owner = "Qiskit"
+repo = "Qiskit.jl"
+stars = 25
+homepage = "https://qiskit.github.io/Qiskit.jl"
+license = "Apache-2.0"
+description = "Julia binding for Qiskit"
+estimated_contributors = 4
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2025-11-03
+last_commit = 2026-12-09
+last_activity = 2026-12-16
+topics = [
+  "julia",
+  "julia-language",
+  "julialang",
+  "language-bindings",
+  "qiskit",
+  "quantum-computing",
+]
+
+[badge]
+url = "https://qisk.it/e-50b8eb33"
+style = "flat"
+
+[[julia]]
+package_name = "Qiskit"
+registry = "General"
+version = "0.6.1"
+license = "Apache-2.0"
+homepage = "https://qiskit.github.io/Qiskit.jl"
+release_date = 2026-10-01
+juliahub_url = "https://juliahub.com/ui/Packages/General/Qiskit"
+uuid = "91d9a17d-f964-4b6c-a3c4-2f4cfdea2c95"
+estimated_unique_users = 5
+monthly_downloads = 34
+total_downloads = 189

@@ -1,0 +1,47 @@
+name = "Qoffee"
+url = "https://github.com/saadbhattii/Qoffee"
+submission_number = 1323
+description = "A free and open-source IBM quantum job monitoring and notification tool that runs as a GitHub Action in your own GitHub account."
+contact_info = "bhatti150201@gmail.com"
+labels = ["cloud service"]
+interfaces = ["Command-line interface (CLI)", "Other interface"]
+category = "Tooling"
+packages = []
+uuid = "8f32b728-1f79-4421-ade2-6ce15b0cff29"
+maturity = "experimental"
+status = "Early Project"
+
+[github]
+url = "https://github.com/saadbhattii/Qoffee"
+owner = "saadbhattii"
+repo = "Qoffee"
+stars = 5
+homepage = "https://deepwiki.com/saadbhattii/Qoffee"
+license = "Apache-2.0"
+description = "Qoffee is an open-source IBM quantum job monitoring and notification tool that runs as a GitHub Action in your own repository, on a..."
+total_dependent_repositories = 0
+total_dependent_packages = 0
+created_at = 2026-08-20
+last_commit = 2026-11-17
+last_activity = 2026-11-24
+topics = [
+  "ibm-quantum",
+  "monitoring-tool",
+  "notification-service",
+  "qiskit",
+  "quantum-jobs",
+]
+
+[badge]
+url = "https://qisk.it/e-8f32b728"
+style = "flat"
+
+[[python]]
+package_name = "qoffee"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "Quantum job tracking and notification for IBM Quantum."
+requires_python = ">=3.11"
+build_backend = "setuptools.build_meta"
+source = ["pyproject.toml"]
+deferred = []

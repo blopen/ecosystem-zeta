@@ -1,0 +1,52 @@
+name = "VeriQ AncillaGuard"
+url = "https://github.com/veriq-toolkit/Ancilla-Safety"
+submission_number = 1318
+description = "Verifies and repairs dirty-ancilla safety in Qiskit circuits using decision diagrams and weighted model counting."
+contact_info = "2456222967@qq.com"
+labels = ["quantum information", "research", "openqasm"]
+interfaces = ["Python", "Command-line interface (CLI)"]
+category = "Tooling"
+reference_paper = "https://arxiv.org/abs/2608.13099"
+packages = ["https://pypi.org/project/veriq-ancillaguard/"]
+uuid = "b51efcba-5d5b-45a4-8b78-01fee5d9aa8e"
+maturity = "experimental"
+status = "Early Project"
+
+[github]
+url = "https://github.com/veriq-toolkit/Ancilla-Safety"
+owner = "veriq-toolkit"
+repo = "Ancilla-Safety"
+stars = 0
+license = "MIT"
+created_at = 2026-05-14
+last_commit = 2026-08-27
+last_activity = 2026-11-01
+
+[badge]
+url = "https://qisk.it/e-b51efcba"
+style = "flat"
+
+[[pypi]]
+package_name = "veriq-ancillaguard"
+version = "0.1.0"
+last_release_date = 2026-08-21
+license = "MIT"
+description = "VeriQ AncillaGuard verifies and repairs dirty-ancilla safety in Qiskit circuits."
+url = "https://pypi.org/project/veriq-ancillaguard/"
+development_status = "3 - Alpha"
+status = "active"
+maintainers = ["https://pypi.org/user/Matrix247/"]
+requires_qiskit = "<3,>=2.0"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+last_month_downloads = 20
+last_180_days_downloads = 187
+
+[[checks.G15]]
+xfailed = "membership predates the checkup"
+since = 2026-11-01
+details = "The GitHub repository has no description, the one line that introduces the project on its repository page and in every GitHub listing it appears in"
+discussion = "https://github.com/veriq-toolkit/Ancilla-Safety/issues/1"
+importance = "NICE-TO-HAVE"

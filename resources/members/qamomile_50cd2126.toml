@@ -1,0 +1,92 @@
+name = "Qamomile"
+url = "https://github.com/Jij-Inc/Qamomile"
+submission_number = 808
+description = "Model constrained optimization problems using an algebraic modeler and convert them for quantum optimization algorithms."
+license = "Apache-2.0"
+contact_info = "h.matsuyama@j-ij.com"
+affiliations = "Jij Inc."
+labels = ["optimization"]
+interfaces = ["Python"]
+category = "SDK"
+documentation = "https://jij-inc.github.io/Qamomile/"
+packages = ["https://pypi.org/project/qamomile/"]
+uuid = "50cd2126-dc2c-45f8-b3e7-fb1d132f7d02"
+maturity = "production-ready"
+
+[github]
+url = "https://github.com/Jij-Inc/Qamomile"
+owner = "Jij-Inc"
+repo = "Qamomile"
+stars = 29
+homepage = "https://jij-inc-qamomile.readthedocs-hosted.com/latest/en/"
+license = "Apache-2.0"
+description = "A type-safe, functional quantum programming language embedded in Python. Write a quantum program (qkernel), then estimate its qubit..."
+estimated_contributors = 15
+total_dependent_repositories = 5
+total_dependent_packages = 2
+created_at = 2023-06-18
+last_commit = 2026-12-11
+last_activity = 2026-12-15
+topics = [
+  "amazon-braket",
+  "cirq",
+  "optimization",
+  "programming-language",
+  "python",
+  "qbraid",
+  "qiskit",
+  "quantum",
+  "quantum-algorithms",
+  "quantum-computing",
+  "rust",
+]
+
+[badge]
+url = "https://qisk.it/e-50cd2126"
+style = "flat"
+
+[[pypi]]
+package_name = "qamomile"
+version = "0.17.0"
+last_release_date = 2026-12-07
+license = "Apache-2.0"
+description = "A source-compiled, type-safe functional quantum programming language"
+url = "https://pypi.org/project/qamomile/"
+status = "active"
+maintainers = ["https://pypi.org/user/jijpypi/"]
+last_month_downloads = 6288
+last_180_days_downloads = 10775
+
+[[pypi.requires]]
+specifier = "<3,>=2.3.0"
+extra = "qiskit"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[pypi.requires]]
+specifier = "<3,>=2.3.0"
+extra = "qbraid"
+compatible_with_qiskit_v1 = false
+compatible_with_qiskit_v2 = true
+highest_supported_qiskit_release_date = 2026-12-03
+highest_supported_qiskit_version = "2.6.3"
+
+[[cargo]]
+package_name = "qamomile-compiler"
+version = "0.1.0"
+license = "Apache-2.0"
+rust_version = "1.98"
+edition = "2024"
+crate_type = ["rlib"]
+path = "rust/qamomile-compiler"
+
+[[cargo]]
+package_name = "qamomile-native"
+version = "0.1.0"
+license = "Apache-2.0"
+rust_version = "1.98"
+edition = "2024"
+crate_type = ["cdylib", "rlib"]
+path = "rust/qamomile-python"
